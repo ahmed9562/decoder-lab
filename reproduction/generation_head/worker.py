@@ -210,7 +210,7 @@ def main():
         if not torch.cuda.is_available():
             raise RuntimeError("CUDA required; no CPU substitution")
         torch.cuda.set_device(0)
-        config, _, tokenizer, state = load_best_model(settings["checkpoint"], "cpu")
+        config, _, tokenizer, state = load_best_model(settings["checkpoint"])
         if config.block_size != 1024:
             raise ValueError("Plan targets final checkpoint context1024")
         cfg, tok = artifact_paths(settings["checkpoint"], state)

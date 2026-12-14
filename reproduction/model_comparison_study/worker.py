@@ -79,7 +79,7 @@ def cpu_check(settings, lock):
     from decoderlab.model import DecoderLab
 
     # Only trusted local metadata to locate tokenizer; never load a GPU model.
-    _, _, native_tok, state = load_best_model(settings["checkpoint"], "cpu")
+    _, _, native_tok, state = load_best_model(settings["checkpoint"])
     _, path = artifact_paths(settings["checkpoint"], state)
     del state
     tok = native_tokenizer(path)
@@ -215,9 +215,7 @@ def main():
                 from decoderlab.checkpoints.loading import load_best_model
                 from decoderlab.model import DecoderLab
 
-                cfg, _, native_tok, state = load_best_model(
-                    settings["checkpoint"], "cpu"
-                )
+                cfg, _, native_tok, state = load_best_model(settings["checkpoint"])
                 config_path, tok_path = artifact_paths(settings["checkpoint"], state)
                 native = DecoderLab(cfg)
                 native.load_state_dict(state["model"])

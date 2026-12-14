@@ -48,6 +48,7 @@ SOURCE_OWNERS = {
         "generation/processors.py",
         "generation/sampling.py",
         "generation/service.py",
+        "generation/validation.py",
         "generation/warpers.py",
         "model.py",
     ),

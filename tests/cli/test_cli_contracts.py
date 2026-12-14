@@ -59,7 +59,7 @@ def test_demo_trains_evaluates_generates_and_refuses_overwrite(
     monkeypatch.setattr(sys, "argv", ["decoderlab-demo", "--output-dir", str(output)])
     demo()
     assert (output / "checkpoints/best.pt").is_file()
-    _, _, _, state = load_checkpoint(output / "checkpoints", "cpu")
+    _, _, _, state = load_checkpoint(output / "checkpoints")
     assert state["tokens_seen"] == 128
     assert state["optimizer_updates"] == 4
     assert "Loaded checkpoint from step" in capsys.readouterr().out

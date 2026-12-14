@@ -6,6 +6,9 @@ import torch
 
 
 def resolve_device(requested: str) -> str:
+    if not isinstance(requested, str):
+        raise ValueError("Device must be a string: auto, cuda or cpu.")
+
     if requested == "auto":
         return "cuda" if torch.cuda.is_available() else "cpu"
 

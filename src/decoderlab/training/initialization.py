@@ -31,12 +31,12 @@ def create_fresh_context(
 
     """Create context for a fresh training run."""
 
-    set_seed(train_config.seed + distributed.rank)
-
     if distributed.enabled:
         device = get_local_device()
     else:
         device = resolve_device(train_config.device)
+
+    set_seed(train_config.seed + distributed.rank)
 
     tokenizer = load_tokenizer(train_config.tokenizer_path)
 

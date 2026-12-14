@@ -170,7 +170,7 @@ def test_train_resume_persists_runtime_controls_and_logger_interval(
         0,
         0.25,
     ]
-    _, saved, _, state = load_checkpoint(config.out_dir, "cpu")
+    _, saved, _, state = load_checkpoint(config.out_dir)
     assert (
         saved.precision,
         saved.eval_precision,

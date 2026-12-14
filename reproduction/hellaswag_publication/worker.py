@@ -103,7 +103,7 @@ def main():
                 dist.all_reduce(tensor, op=op)
             return tensor
 
-        config, _, tokenizer, state = load_best_model(settings["checkpoint"], "cpu")
+        config, _, tokenizer, state = load_best_model(settings["checkpoint"])
         if config.block_size != 1024:
             raise ValueError("Study targets the final 1024-token context")
         cfg_path, tok_path = artifact_paths(settings["checkpoint"], state)

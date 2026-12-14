@@ -77,7 +77,7 @@ def main():
     if not torch.cuda.is_available():
         raise RuntimeError("A CUDA environment is required")
     torch.cuda.set_device(0)
-    config, _, tokenizer, state = load_best_model(args.artifacts, "cpu")
+    config, _, tokenizer, state = load_best_model(args.artifacts)
     model = DecoderLab(config).to("cuda:0").eval()
     model.load_state_dict(state["model"])
     observations = {}

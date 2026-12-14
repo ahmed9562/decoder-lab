@@ -38,6 +38,20 @@ def train(
     Normal single-process execution remains unchanged.
     """
 
+    resume_request = resume_config
+    fresh_request: tuple[GPTConfig, TrainConfig] | None = None
+    if resume_request is not None:
+        if gpt_config is not None:
+            raise ValueError("gpt_config must be None when resuming.")
+        if train_config is not None:
+            raise ValueError("train_config must be None when resuming.")
+    else:
+        if gpt_config is None:
+            raise ValueError("gpt_config is required for a fresh run.")
+        if train_config is None:
+            raise ValueError("train_config is required for a fresh run.")
+        fresh_request = (gpt_config, train_config)
+
     # --------------------------------------------------------
     # Distributed initialization
     # --------------------------------------------------------
@@ -52,15 +66,9 @@ def train(
         # Resume
         # ----------------------------------------------------
 
-        if resume_config is not None:
-            if gpt_config is not None:
-                raise ValueError("gpt_config must be None when resuming.")
-
-            if train_config is not None:
-                raise ValueError("train_config must be None when resuming.")
-
+        if resume_request is not None:
             context = create_resume_context(
-                resume_config,
+                resume_request,
                 distributed,
             )
 
@@ -79,7 +87,7 @@ def train(
             try:
                 logger.run_start(
                     context=context,
-                    train_tokens=resume_config.train_tokens,
+                    train_tokens=resume_request.train_tokens,
                     tokens_per_step=global_tokens_per_step,
                 )
                 logger.resume(
@@ -88,7 +96,7 @@ def train(
 
                 history = run_training(
                     context,
-                    resume_config.train_tokens,
+                    resume_request.train_tokens,
                     logger,
                 )
 
@@ -105,15 +113,11 @@ def train(
         # Fresh training
         # ----------------------------------------------------
 
-        if gpt_config is None:
-            raise ValueError("gpt_config is required for a fresh run.")
-
-        if train_config is None:
-            raise ValueError("train_config is required for a fresh run.")
-
+        assert fresh_request is not None
+        fresh_gpt_config, fresh_train_config = fresh_request
         context = create_fresh_context(
-            gpt_config,
-            train_config,
+            fresh_gpt_config,
+            fresh_train_config,
             distributed,
         )
 
@@ -132,13 +136,13 @@ def train(
         try:
             logger.run_start(
                 context=context,
-                train_tokens=train_config.train_tokens,
+                train_tokens=fresh_train_config.train_tokens,
                 tokens_per_step=global_tokens_per_step,
             )
 
             history = run_training(
                 context,
-                train_config.train_tokens,
+                fresh_train_config.train_tokens,
                 logger,
             )
 

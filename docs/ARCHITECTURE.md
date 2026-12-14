@@ -139,6 +139,10 @@ those referenced files when moving a v2 bundle. Legacy final-run bundles
 continue to use root config/tokenizer sidecars; they do not retroactively gain
 missing per-rank RNG or dataset identities.
 
+Checkpoint loaders deserialize artifacts onto CPU. Generation, evaluation and
+resume paths resolve their execution device separately, moving model weights
+when needed; this keeps loading a checkpoint independent of the runtime device.
+
 This is single-file atomic replacement with bound dependencies, not a multi-file
 database transaction or a guarantee against every network filesystem/power-loss
 failure. Read the [guide](GUIDE.md#resume-and-move-checkpoints) before moving or

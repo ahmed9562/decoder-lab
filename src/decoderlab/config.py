@@ -251,7 +251,7 @@ class TrainConfig:
         if self.throughput_interval_tokens < 1:
             raise ValueError("throughput_interval_tokens must be >= 1")
 
-        if self.device not in {"auto", "cuda", "cpu"}:
+        if type(self.device) is not str or self.device not in {"auto", "cuda", "cpu"}:
             raise ValueError(
                 f"Unknown device: {self.device!r}. Expected auto | cuda | cpu."
             )
@@ -313,6 +313,12 @@ class ResumeConfig:
 
     def __post_init__(self):
         _validate_runtime_options(self, overrides=True)
+        if self.device is not None and (
+            type(self.device) is not str or self.device not in {"auto", "cuda", "cpu"}
+        ):
+            raise ValueError(
+                f"Unknown device: {self.device!r}. Expected auto | cuda | cpu."
+            )
         for name in ("eval_iters", "eval_batch_size"):
             value = getattr(self, name)
             if value is not None and (type(value) is not int or value < 1):

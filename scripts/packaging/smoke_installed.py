@@ -87,7 +87,7 @@ def probe(work):
             checkpoint_dir=config.out_dir, device="cpu", train_tokens=64
         )
     )
-    _, _, _, state = load_checkpoint(config.out_dir, "cpu")
+    _, _, _, state = load_checkpoint(config.out_dir)
     assert state["tokens_seen"] == 64
     assert not torch.cuda.is_initialized()
     return {

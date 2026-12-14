@@ -84,7 +84,7 @@ def test_full_pipeline_resume_and_generation(
     )
     history = train(model_config, config)
     assert history["tokens"][-1] == 128
-    _, _, _, state = load_checkpoint(config.out_dir, "cpu")
+    _, _, _, state = load_checkpoint(config.out_dir)
     assert state["completed_step"] == 2
     assert state["tokens_seen"] == 128
     assert state["optimizer"]["state"]
@@ -167,7 +167,7 @@ def test_full_pipeline_resume_and_generation(
     reloaded = load_config(portable_config)[1]
     assert reloaded is not None and reloaded.device == "cpu"
     train(resume_config=resume)
-    _, _, _, resumed = load_checkpoint(config.out_dir, "cpu")
+    _, _, _, resumed = load_checkpoint(config.out_dir)
     assert resumed["tokens_seen"] == 192
     assert resumed["completed_step"] == 3
     assert resumed["lr_scheduler"]["step_num"] == 1
@@ -399,13 +399,13 @@ def test_hellaswag_training_resume_and_toggle(prepared, tmp_path):
         == 3
     )
     assert history["tokens"] == [48, 80]
-    _, _, _, enabled = load_checkpoint(config.out_dir, "cpu")
+    _, _, _, enabled = load_checkpoint(config.out_dir)
     other = copy.deepcopy(config)
     other.out_dir = str(tmp_path / "disabled")
     other.hellaswag.enabled = False
     no_benchmark = train(copy.deepcopy(model), other)
     assert "hellaswag_tokens" not in no_benchmark
-    _, _, _, disabled = load_checkpoint(other.out_dir, "cpu")
+    _, _, _, disabled = load_checkpoint(other.out_dir)
     # Evaluation neither advances training sampler nor consumes dropout RNG.
     assert enabled["sampler_state"] == disabled["sampler_state"]
     assert torch.equal(enabled["rng_state"], disabled["rng_state"])
@@ -545,8 +545,8 @@ def test_prefetch_resume_matches_uninterrupted_model(prepared, tmp_path, strateg
         checkpoint_dir=split.out_dir, device="cpu", train_tokens=192, prefetch_batches=0
     )
     train(resume_config=resume)
-    _, _, _, full_state = load_checkpoint(full.out_dir, "cpu")
-    _, _, _, split_state = load_checkpoint(split.out_dir, "cpu")
+    _, _, _, full_state = load_checkpoint(full.out_dir)
+    _, _, _, split_state = load_checkpoint(split.out_dir)
     assert full_state["tokens_seen"] == split_state["tokens_seen"] == 192
     for name, value in full_state["model"].items():
         assert torch.equal(value, split_state["model"][name]), name

@@ -71,6 +71,38 @@ def test_disabled_compile_never_invokes_backend(monkeypatch):
     backend.assert_not_called()
 
 
+def test_invalid_training_request_fails_before_distributed_initialization(monkeypatch):
+    import importlib
+
+    module = importlib.import_module("decoderlab.training.train")
+    initialize = Mock()
+    monkeypatch.setattr(module, "create_distributed_context", initialize)
+    with pytest.raises(ValueError, match="gpt_config is required"):
+        module.train()
+    initialize.assert_not_called()
+
+
+def test_resume_cuda_unavailable_fails_before_checkpoint_loading(monkeypatch):
+    import torch
+
+    from decoderlab.checkpoints import loading
+    from decoderlab.runtime.distributed import DistributedContext
+    from decoderlab.training import resume
+
+    load = Mock()
+    monkeypatch.setattr(loading, "load_checkpoint", load)
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    config = ResumeConfig(
+        checkpoint_dir="missing",
+        device="cuda",
+        train_tokens=100,
+    )
+    distributed = DistributedContext(False, 0, 0, 1)
+    with pytest.raises(RuntimeError, match="CUDA was requested"):
+        resume.create_resume_context(config, distributed)
+    load.assert_not_called()
+
+
 @pytest.mark.parametrize("device", ["cpu", "meta"])
 def test_model_factory_places_parameters_and_rope_buffers(device):
     from decoderlab.config import GPTConfig

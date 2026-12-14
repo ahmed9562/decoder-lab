@@ -221,13 +221,12 @@ def test_committed_checkpoint_uses_immutable_sidecars(bundle):
     bundle.save(out_dir=bundle.path / "new" / "nested")
     (bundle.path / "config.yaml").write_text("partial root convenience copy")
     (bundle.path / "tokenizer.json").write_text("partial tokenizer convenience copy")
-    model, _config, tokenizer, state = load_checkpoint(bundle.path, "cpu")
+    model, _config, tokenizer, state = load_checkpoint(bundle.path)
     assert model == bundle.model_config
     assert tokenizer.encode("abcd") == [0, 1, 2, 3]
     assert state["tokens_seen"] == 4
+    assert all(t.device.type == "cpu" for t in state["model"].values())
     assert load_checkpoint(bundle.path)[0] == bundle.model_config
-    with pytest.raises(ValueError, match="device"):
-        load_checkpoint(bundle.path, "invalid")
 
 
 def test_best_configuration_is_not_replaced_by_later_latest(bundle):
@@ -261,13 +260,13 @@ def test_best_configuration_is_not_replaced_by_later_latest(bundle):
     )
     sidecar = bundle.path / saved["artifact_files"]["config"]["path"]
     assert yaml.safe_load(sidecar.read_text())["resolved"]["device"] == "cpu"
-    assert load_best_model(bundle.path)[0] == bundle.model_config
-    with pytest.raises(ValueError, match="device"):
-        load_best_model(bundle.path, "invalid")
+    loaded_best = load_best_model(bundle.path)
+    assert loaded_best[0] == bundle.model_config
+    assert all(t.device.type == "cpu" for t in loaded_best[3]["model"].values())
     bundle.config.learning_rate = 0.001
     bundle.save()
-    assert load_best_model(bundle.path, "cpu")[1].learning_rate == 0.0003
-    assert load_checkpoint(bundle.path, "cpu")[1].learning_rate == 0.001
+    assert load_best_model(bundle.path)[1].learning_rate == 0.0003
+    assert load_checkpoint(bundle.path)[1].learning_rate == 0.001
 
     class Compiled(torch.nn.Module):
         def __init__(self):
@@ -306,14 +305,14 @@ def test_corrupt_sidecar_fails_before_model_construction(bundle, monkeypatch):
                 lambda storage, location: None,
             )
             torch.save(payload, bundle.path / name)
-        portable = load(bundle.path, "cpu")[3]["model"]
+        portable = load(bundle.path)[3]["model"]
         assert all(tensor.device.type == "cpu" for tensor in portable.values())
         for key, tensor in bundle.model.state_dict().items():
             torch.testing.assert_close(portable[key], tensor, rtol=0, atol=0)
         payload["tokenizer_sha256"] = "0" * 64
         torch.save(payload, bundle.path / name)
         with pytest.raises(ValueError, match="tokenizer identity"):
-            load(bundle.path, "cpu")
+            load(bundle.path)
         payload["unsupported"] = SimpleNamespace(value="not allowlisted")
         # Restore the correct fingerprint so unsafe loading cannot fail for an
         # unrelated identity error instead of the deserialization restriction.
@@ -327,13 +326,13 @@ def test_corrupt_sidecar_fails_before_model_construction(bundle, monkeypatch):
             patch.delenv("TORCH_FORCE_WEIGHTS_ONLY_LOAD", raising=False)
             patch.setenv("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
             with pytest.raises(pickle.UnpicklingError):
-                load(bundle.path, "cpu")
+                load(bundle.path)
     bundle.save()
     previous = (bundle.path / "latest.pt").read_bytes()
     state = torch.load(bundle.path / "latest.pt", weights_only=True)
     (bundle.path / state["artifact_files"]["tokenizer"]["path"]).write_text("{}")
     with pytest.raises(ValueError, match="identity mismatch"):
-        load_checkpoint(bundle.path, "cpu")
+        load_checkpoint(bundle.path)
     with pytest.raises(ValueError, match="Corrupt content-addressed"):
         bundle.save()
     assert (bundle.path / "latest.pt").read_bytes() == previous
@@ -401,7 +400,7 @@ def test_legacy_checkpoint_still_loads_without_new_fields(bundle, monkeypatch):
     # not initialize CUDA or claim to verify CUDA RNG restoration.
     state["cuda_rng_state"] = [torch.arange(8, dtype=torch.uint8)]
     torch.save(state, path)
-    parsed = parse_resume_state(load_checkpoint(bundle.path, "cpu")[3])
+    parsed = parse_resume_state(load_checkpoint(bundle.path)[3])
     assert (
         parsed.optimizer_updates,
         parsed.skipped_updates,
@@ -432,7 +431,7 @@ def test_legacy_checkpoint_still_loads_without_new_fields(bundle, monkeypatch):
     ):
         state.pop(key, None)
     torch.save(state, path)
-    restored = load_checkpoint(bundle.path, "cpu")[3]
+    restored = load_checkpoint(bundle.path)[3]
     assert restored["tokens_seen"] == 4
     assert restored["optimizer_updates"] is None
     assert restored["rng_state_by_rank"] is None
@@ -445,7 +444,7 @@ def test_legacy_checkpoint_still_loads_without_new_fields(bundle, monkeypatch):
         restore_rng_state(legacy, rank=0, world_size=2, device="cpu")
     state.pop("tokens_seen")
     torch.save(state, path)
-    assert load_checkpoint(bundle.path, "cpu")[3]["tokens_seen"] == 0
+    assert load_checkpoint(bundle.path)[3]["tokens_seen"] == 0
     legacy.rng_state = snapshot["torch"]
     legacy.cuda_rng_state = [torch.arange(8, dtype=torch.uint8)]
     torch.set_rng_state(snapshot["torch"])
@@ -573,7 +572,7 @@ def test_single_cuda_rng_continues_through_portable_checkpoint(bundle):
         assert len(snapshots) == 1 and snapshots[0]["cuda"] is not None
         # Direct-save fallback must capture the same real generator state.
         bundle.save()
-        state = load_checkpoint(bundle.path, "cpu")[3]
+        state = load_checkpoint(bundle.path)[3]
         torch.testing.assert_close(
             state["rng_state_by_rank"][0]["cuda"], snapshots[0]["cuda"]
         )
@@ -812,7 +811,7 @@ def test_failed_torch_save_leaves_loadable_previous_checkpoint(bundle, monkeypat
     with pytest.raises(OSError, match="disk failure"):
         bundle.save()
     assert sha256_file(bundle.path / "latest.pt") == previous
-    assert load_checkpoint(bundle.path, "cpu")[1].learning_rate == 0.0003
+    assert load_checkpoint(bundle.path)[1].learning_rate == 0.0003
     for save in (
         lambda: adapter.save_training_checkpoint(context, logger),
         lambda: adapter.save_best_checkpoint(context),
@@ -831,7 +830,7 @@ def test_sidecar_traversal_is_rejected(bundle):
     state["artifact_files"]["config"]["path"] = "../config.yaml"
     torch.save(state, path)
     with pytest.raises(ValueError, match="escapes"):
-        load_checkpoint(bundle.path, "cpu")
+        load_checkpoint(bundle.path)
 
 
 def test_legacy_skip_total_remains_unknown_after_new_attempt():

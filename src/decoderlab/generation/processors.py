@@ -2,6 +2,11 @@
 
 import torch
 
+from decoderlab.generation.validation import (
+    require_finite_number,
+    require_positive_integer,
+)
+
 
 class RepetitionPenaltyProcessor:
     """Penalize tokens that have already appeared."""
@@ -11,11 +16,12 @@ class RepetitionPenaltyProcessor:
         penalty: float = 1.1,
         window: int | None = None,
     ):
+        require_finite_number(penalty, "penalty")
         if penalty <= 0:
             raise ValueError("penalty must be > 0")
 
-        if window is not None and window <= 0:
-            raise ValueError("window must be > 0")
+        if window is not None:
+            require_positive_integer(window, "window")
 
         self.penalty = penalty
         self.window = window
@@ -52,6 +58,7 @@ class FrequencyPenaltyProcessor:
     """Penalize tokens proportionally to their frequency."""
 
     def __init__(self, penalty: float = 0.1):
+        require_finite_number(penalty, "penalty")
         self.penalty = penalty
 
     def __call__(
@@ -78,6 +85,7 @@ class PresencePenaltyProcessor:
     """Penalize tokens that have appeared at least once."""
 
     def __init__(self, penalty: float = 0.1):
+        require_finite_number(penalty, "penalty")
         self.penalty = penalty
 
     def __call__(

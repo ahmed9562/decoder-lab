@@ -176,7 +176,7 @@ def test_yaml_cli_workflow(tmp_path, monkeypatch):
             "resume": {"checkpoint_dir": str(checkpoint), "total_tokens": 96},
         },
     )
-    _, config, _, state = load_checkpoint(checkpoint, "cpu")
+    _, config, _, state = load_checkpoint(checkpoint)
     assert state["tokens_seen"] == 96
     assert config.device == "cpu" and config.train_tokens == 96
     assert (

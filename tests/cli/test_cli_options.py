@@ -624,6 +624,34 @@ def test_evaluation_conflicts_fail_before_checkpoint_loading(kwargs, monkeypatch
 
 
 @pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"device": "invalid"},
+        {"device": "cpu", "precision": "fp16"},
+    ],
+)
+def test_evaluation_runtime_options_fail_before_checkpoint_loading(kwargs, monkeypatch):
+    module = importlib.import_module("decoderlab.evaluation.service")
+    load = Mock()
+    monkeypatch.setattr(module, "load_best_model", load)
+    with pytest.raises(ValueError):
+        module.evaluate_checkpoint("missing", **kwargs)
+    load.assert_not_called()
+
+
+def test_evaluation_cuda_unavailable_fails_before_checkpoint_loading(monkeypatch):
+    import torch
+
+    module = importlib.import_module("decoderlab.evaluation.service")
+    load = Mock()
+    monkeypatch.setattr(module, "load_best_model", load)
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    with pytest.raises(RuntimeError, match="CUDA was requested"):
+        module.evaluate_checkpoint("missing", device="cuda")
+    load.assert_not_called()
+
+
+@pytest.mark.parametrize(
     "flags,expected",
     [
         ([], None),

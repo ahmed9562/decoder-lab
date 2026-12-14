@@ -422,7 +422,7 @@ def test_single_cuda_train_validate_checkpoint_cycle(tmp_path, precision):
     )
     assert all(torch.isfinite(torch.tensor(value)) for value in scores.values())
     save_training_checkpoint(context, NullTrainingLogger())
-    state = load_checkpoint(tmp_path, "cpu")[3]
+    state = load_checkpoint(tmp_path)[3]
     assert all(t.device.type == "cpu" for t in state["model"].values())
     expected = torch.rand(12, device="cuda:0")
     torch.rand(19, device="cuda:0")

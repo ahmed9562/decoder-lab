@@ -125,7 +125,7 @@ def main():
     original_observer = None
     monitor = None
     try:
-        config, saved, tokenizer, checkpoint = load_best_model(args.artifacts, "cpu")
+        config, saved, tokenizer, checkpoint = load_best_model(args.artifacts)
         set_seed(args.seed + rank)
         if args.mode == "quality":
             if distributed.world_size != 1 or not args.hellaswag_path:

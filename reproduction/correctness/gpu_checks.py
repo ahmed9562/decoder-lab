@@ -118,7 +118,7 @@ def main():
     prefetch = None
     try:
         set_seed(args.seed + rank)
-        config, saved, tokenizer, checkpoint = load_best_model(args.artifacts, "cpu")
+        config, saved, tokenizer, checkpoint = load_best_model(args.artifacts)
         result["input_checkpoint_sha256"] = _hash(args.artifacts / "best.pt")
         result["input_tokenizer_sha256"] = _hash(args.artifacts / "tokenizer.json")
         result["model_configuration"] = vars(config)

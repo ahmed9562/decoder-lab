@@ -97,21 +97,23 @@ def create_resume_context(
 
     checkpoint_dir = Path(resume_config.checkpoint_dir)
 
+    if distributed.enabled:
+        device = get_local_device()
+    elif resume_config.device is not None:
+        device = resolve_device(resume_config.device)
+    else:
+        device = None
+
     (
         gpt_config,
         train_config,
         tokenizer,
         raw_state,
-    ) = load_checkpoint(
-        checkpoint_dir,
-        resume_config.device or "cpu",
-    )
+    ) = load_checkpoint(checkpoint_dir)
 
     state = parse_resume_state(raw_state)
 
-    if distributed.enabled:
-        device = get_local_device()
-    else:
+    if device is None:
         device = resolve_device(resume_config.device or train_config.device)
 
     set_seed(train_config.seed + distributed.rank)

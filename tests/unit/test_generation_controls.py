@@ -193,6 +193,55 @@ def test_invalid_generation_options_fail_before_sampling(options):
         construct[field](value)
 
 
+@pytest.mark.parametrize(
+    "field,component",
+    [
+        ("temperature", TemperatureWarper),
+        ("top_p", TopPWarper),
+        ("min_p", MinPWarper),
+        ("repetition_penalty", RepetitionPenaltyProcessor),
+        ("frequency_penalty", FrequencyPenaltyProcessor),
+        ("presence_penalty", PresencePenaltyProcessor),
+    ],
+)
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), True])
+def test_generation_float_controls_reject_nonfinite_values(field, component, value):
+    with pytest.raises(ValueError, match=field):
+        GenerationConfig(**{field: value})
+    with pytest.raises(ValueError):
+        component(value)
+
+
+@pytest.mark.parametrize("field", ["top_k", "repetition_window"])
+@pytest.mark.parametrize("value", [True, 1.5, float("nan"), float("inf")])
+def test_integer_generation_controls_reject_nonintegers(field, value):
+    with pytest.raises(ValueError, match=field):
+        GenerationConfig(**{field: value})
+
+    component = (
+        TopKWarper
+        if field == "top_k"
+        else lambda window: RepetitionPenaltyProcessor(window=window)
+    )
+    with pytest.raises(ValueError):
+        component(value)
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["temperature", "repetition_penalty", "frequency_penalty", "presence_penalty"],
+)
+def test_required_generation_float_controls_reject_none(field):
+    with pytest.raises(ValueError, match=field):
+        GenerationConfig(**{field: None})  # pyright: ignore[reportArgumentType]
+
+
+@pytest.mark.parametrize("value", [None, 0, 1, "false"])
+def test_generation_sampling_requires_boolean(value):
+    with pytest.raises(ValueError, match="sampling"):
+        GenerationConfig(sampling=value)
+
+
 @pytest.mark.parametrize("use_cache", [False, True])
 @pytest.mark.parametrize("training", [False, True])
 def test_eos_stops_generation_and_preserves_mode(use_cache, training):
@@ -347,8 +396,39 @@ def test_generation_wrapper_new_controls_and_legacy_defaults(monkeypatch):
     ) == (False, 0.4, -0.2)
 
 
+def test_generation_validates_config_device_and_precision_before_loading(
+    monkeypatch,
+):
+    import decoderlab.generation.service as module
+
+    load_best_model = Mock()
+    monkeypatch.setattr(module, "load_best_model", load_best_model)
+
+    with pytest.raises(ValueError, match="sampling"):
+        module.generate(
+            "ckpt",
+            "hello",
+            2,
+            sampling="false",  # pyright: ignore[reportArgumentType]
+        )
+    load_best_model.assert_not_called()
+
+    with pytest.raises(ValueError, match="Unknown device"):
+        module.generate("ckpt", "hello", 2, device="invalid")
+    load_best_model.assert_not_called()
+
+    monkeypatch.setattr(module.torch.cuda, "is_available", lambda: False)
+    with pytest.raises(RuntimeError, match="CUDA was requested"):
+        module.generate("ckpt", "hello", 2, device="cuda")
+    load_best_model.assert_not_called()
+
+    with pytest.raises(ValueError, match="Unknown precision"):
+        module.generate("ckpt", "hello", 2, precision="invalid")
+    load_best_model.assert_not_called()
+
+
 @pytest.mark.parametrize("field", ["frequency_penalty", "presence_penalty"])
-@pytest.mark.parametrize("value", [float("nan"), float("inf"), True])
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), True])
 def test_generation_penalties_reject_nonfinite_or_boolean(field, value):
     from decoderlab.generation import GenerationConfig
 

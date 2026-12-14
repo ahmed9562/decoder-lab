@@ -141,7 +141,7 @@ def test_real_training_and_resume_use_and_save_separate_evaluation_batch(
         call.kwargs["batch_size"] == 3 and call.kwargs["eval_iters"] == 2
         for call in estimate.call_args_list
     )
-    _, saved, _, state = load_checkpoint(config.out_dir, "cpu")
+    _, saved, _, state = load_checkpoint(config.out_dir)
     assert (
         saved.batch_size == 2 and saved.eval_batch_size == 3 and saved.eval_iters == 2
     )

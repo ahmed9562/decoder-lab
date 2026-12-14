@@ -5,6 +5,11 @@ from typing import Protocol
 import torch
 import torch.nn.functional as F
 
+from decoderlab.generation.validation import (
+    require_finite_number,
+    require_positive_integer,
+)
+
 
 class LogitsWarper(Protocol):
     def __call__(
@@ -17,6 +22,7 @@ class TemperatureWarper:
     """Scale logits according to sampling temperature."""
 
     def __init__(self, temperature: float = 1.0):
+        require_finite_number(temperature, "temperature")
         if temperature <= 0:
             raise ValueError("temperature must be > 0")
 
@@ -34,8 +40,8 @@ class TopKWarper:
     """Keep only the K most probable tokens."""
 
     def __init__(self, top_k: int | None = None):
-        if top_k is not None and top_k <= 0:
-            raise ValueError("top_k must be > 0")
+        if top_k is not None:
+            require_positive_integer(top_k, "top_k")
 
         self.top_k = top_k
 
@@ -66,6 +72,7 @@ class TopPWarper:
     """
 
     def __init__(self, top_p: float = 0.9):
+        require_finite_number(top_p, "top_p")
         if not 0 < top_p <= 1:
             raise ValueError("top_p must be in (0, 1]")
 
@@ -120,6 +127,7 @@ class MinPWarper:
     """
 
     def __init__(self, min_p: float = 0.05):
+        require_finite_number(min_p, "min_p")
         if not 0 <= min_p <= 1:
             raise ValueError("min_p must be in [0, 1]")
 

@@ -10,27 +10,24 @@ from decoderlab.checkpoints.io import (
     artifact_paths,
 )
 from decoderlab.config import GPTConfig, TrainConfig, load_checkpoint_config
-from decoderlab.runtime.device import resolve_device
 from decoderlab.tokenizer import Tokenizer, load_tokenizer
 from decoderlab.tokenizer.identity import tokenizer_sha256
 
 
 def load_checkpoint(
     checkpoint_dir: str | Path,
-    device: str = "auto",
 ) -> tuple[
     GPTConfig,
     TrainConfig,
     Tokenizer,
     dict,
 ]:
-    """Load checkpoint configuration, tokenizer, and training state."""
+    """Load checkpoint artifacts and training state onto CPU."""
 
     ckpt = Path(checkpoint_dir)
     checkpoint = torch.load(ckpt / "latest.pt", map_location="cpu", weights_only=True)
     config_path, tokenizer_path = artifact_paths(ckpt, checkpoint)
     gpt_config, train_config = load_checkpoint_config(config_path)
-    device = resolve_device(device)
 
     tokenizer = load_tokenizer(tokenizer_path)
 
@@ -77,20 +74,18 @@ def load_checkpoint(
 
 def load_best_model(
     checkpoint_dir: str | Path,
-    device: str = "auto",
 ) -> tuple[
     GPTConfig,
     TrainConfig,
     Tokenizer,
     dict,
 ]:
-    """Load the best model checkpoint for inference."""
+    """Load the best model checkpoint and artifacts onto CPU."""
 
     ckpt = Path(checkpoint_dir)
     checkpoint = torch.load(ckpt / "best.pt", map_location="cpu", weights_only=True)
     config_path, tokenizer_path = artifact_paths(ckpt, checkpoint)
     gpt_config, train_config = load_checkpoint_config(config_path)
-    device = resolve_device(device)
 
     tokenizer = load_tokenizer(tokenizer_path)
 

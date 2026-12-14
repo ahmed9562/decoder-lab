@@ -29,12 +29,18 @@ def evaluate_checkpoint(
 ) -> dict[str, float | int]:
     if hellaswag_only and hellaswag is False:
         raise ValueError("--hellaswag-only conflicts with --no-hellaswag")
+    if hellaswag_path is not None and hellaswag is False:
+        raise ValueError("--hellaswag-path conflicts with --no-hellaswag")
     if not hellaswag_only and (
         (eval_iters is not None and eval_iters < 1)
         or (batch_size is not None and batch_size < 1)
     ):
         raise ValueError("Evaluation iterations and batch size must be positive")
-    model_config, config, tokenizer, state = load_best_model(checkpoint_dir, device)
+    resolved = resolve_device(device)
+    if precision is not None:
+        get_amp_dtype(resolved, precision=precision)
+
+    model_config, config, tokenizer, state = load_best_model(checkpoint_dir)
     if tokens_path is not None:
         config.tokens_path = tokens_path
     from dataclasses import replace
@@ -45,8 +51,6 @@ def evaluate_checkpoint(
     elif hellaswag is not None:
         overrides["enabled"] = hellaswag
     if hellaswag_path is not None:
-        if hellaswag is False:
-            raise ValueError("--hellaswag-path conflicts with --no-hellaswag")
         overrides.update(path=hellaswag_path, enabled=True)
     if hellaswag_max_examples is not None:
         overrides["max_examples"] = hellaswag_max_examples
@@ -59,12 +63,12 @@ def evaluate_checkpoint(
         key not in {"enabled"} for key in overrides
     ):
         raise ValueError("HellaSwag scoring options require an enabled benchmark")
-    resolved = resolve_device(device)
     effective_precision = config.eval_precision if precision is None else precision
     precision_options: dict[str, Any] = (
         {"precision": effective_precision} if effective_precision != "fp32" else {}
     )
-    get_amp_dtype(resolved, precision=effective_precision)
+    if precision is None:
+        get_amp_dtype(resolved, precision=effective_precision)
     model = DecoderLab(model_config).to(resolved)
     model.load_state_dict(state["model"])
     losses = {}

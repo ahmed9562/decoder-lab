@@ -33,14 +33,22 @@ def generate(
     if not prompt:
         raise ValueError("prompt must not be empty")
 
-    gpt_config, _, tokenizer, best_state = load_best_model(
-        checkpoint_dir,
-        device,
+    generation_config = GenerationConfig(
+        frequency_penalty=frequency_penalty,
+        presence_penalty=presence_penalty,
+        sampling=sampling,
+        temperature=temperature,
+        top_k=top_k,
+        top_p=top_p,
+        min_p=min_p,
+        repetition_penalty=repetition_penalty,
+        repetition_window=repetition_window,
     )
 
     resolved_device = resolve_device(device)
-
     amp_dtype = get_amp_dtype(resolved_device, precision=precision)
+
+    gpt_config, _, tokenizer, best_state = load_best_model(checkpoint_dir)
     model = DecoderLab(gpt_config).to(resolved_device)
 
     model.load_state_dict(best_state["model"])
@@ -56,18 +64,6 @@ def generate(
         [tokenizer.encode(prompt)],
         dtype=torch.long,
         device=model.device,
-    )
-
-    generation_config = GenerationConfig(
-        frequency_penalty=frequency_penalty,
-        presence_penalty=presence_penalty,
-        sampling=sampling,
-        temperature=temperature,
-        top_k=top_k,
-        top_p=top_p,
-        min_p=min_p,
-        repetition_penalty=repetition_penalty,
-        repetition_window=repetition_window,
     )
 
     with (

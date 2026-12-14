@@ -185,7 +185,7 @@ def run(value, *, run_gpu=False):
         or output in checkpoint.parents
     ):
         raise ValueError("Output must not overlap checkpoint directory")
-    config, _, tokenizer, state = load_best_model(checkpoint, "cpu")
+    config, _, tokenizer, state = load_best_model(checkpoint)
     encoded = {job["id"]: tokenizer.encode(job["prompt"]) for job in value["jobs"]}
     if any(
         not ids or len(ids) + value["jobs"][0]["max_new_tokens"] > config.block_size

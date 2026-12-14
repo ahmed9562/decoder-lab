@@ -88,7 +88,7 @@ def run_cycle(request, directory):
     from decoderlab.checkpoints.loading import load_best_model
     from decoderlab.evaluation.hellaswag import HellaSwagEvaluator
 
-    _, _, _, state = load_best_model(settings["checkpoint"], "cpu")
+    _, _, _, state = load_best_model(settings["checkpoint"])
     _, tokenizer = artifact_paths(settings["checkpoint"], state)
     del state
     provenance["tokenizer_path"] = str(tokenizer)
