@@ -1,0 +1,9 @@
+model,label,parameters,examples,correct,normalized_correct,accuracy,accuracy_norm,training_tokens,budget_status,dataset,group
+decoderlab,DecoderLab,123551232,10042,3028,3481,0.3015335590519817,0.3466440948018323,10.00B,Verified run counter,FineWeb-Edu,FineWeb-Edu peers
+gpt2,GPT-2 Small,124439808,10042,2904,3127,0.2891854212308305,0.31139215295757816,Unverified,Cumulative training budget not established,WebText,Historical reference
+gpt2-muon,GPT-2 Muon,124439808,10042,3085,3427,0.30720971917944634,0.3412666799442342,10B,Model-card reported,FineWeb-Edu,FineWeb-Edu peers
+taby-mm,taby-mm,124439808,10042,3098,3468,0.30850428201553476,0.34534953196574386,14.94B,Model-card reported,FineWeb-Edu,FineWeb-Edu peers
+smollm2,SmolLM2-135M,134515008,10042,3567,4330,0.3552081258713404,0.4311890061740689,2T,Model-card reported,FineWeb-Edu / DCLM / code mixture,Broader references
+pythia,Pythia-160M,162322944,10042,2850,3040,0.28380800637323245,0.3027285401314479,299.89B,Model-card reported,The Pile (non-deduplicated),Broader references
+opt,OPT-125M,125239296,10042,2932,3148,0.29197371041625175,0.3134833698466441,Unverified,180B corpus tokens reported; cumulative processed budget not verified here,OPT mixture,Broader references
+gpt-neo,GPT-Neo-125M,125198592,10042,2879,3053,0.28669587731527585,0.3040231029675364,300B,Model-card reported,The Pile,Broader references

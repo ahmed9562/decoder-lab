@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "selection_rule": "Final workflows supporting published claims; excludes intermediate investigations",
+  "files": [
+    "reproduction/analysis/analyze_nsight_sqlite.py",
+    "reproduction/analysis/analyze_reproduction.py",
+    "reproduction/analysis/reproduction_records.py",
+    "reproduction/correctness/gpu_checks.py",
+    "reproduction/correctness/gpu_rng_resume.py",
+    "reproduction/correctness/harness_parity.py",
+    "reproduction/correctness/kaggle_experiments.py",
+    "reproduction/generation_head/BASELINE.json",
+    "reproduction/generation_head/baseline_model.txt",
+    "reproduction/generation_head/models.py",
+    "reproduction/generation_head/runner.py",
+    "reproduction/generation_head/support.py",
+    "reproduction/generation_head/worker.py",
+    "reproduction/generation_showcase/runner.py",
+    "reproduction/gpu_balance/gpu_balance_study.py",
+    "reproduction/gpu_balance/gpu_balance_worker.py",
+    "reproduction/hellaswag_publication/BASELINE.json",
+    "reproduction/hellaswag_publication/accounting.py",
+    "reproduction/hellaswag_publication/baseline_hellaswag.txt",
+    "reproduction/hellaswag_publication/cycle_base.py",
+    "reproduction/hellaswag_publication/engine.py",
+    "reproduction/hellaswag_publication/integration.py",
+    "reproduction/hellaswag_publication/plot_results.py",
+    "reproduction/hellaswag_publication/protocol.py",
+    "reproduction/hellaswag_publication/runner.py",
+    "reproduction/hellaswag_publication/support.py",
+    "reproduction/hellaswag_publication/worker.py",
+    "reproduction/manifest.json",
+    "reproduction/model_comparison_study/adapter.py",
+    "reproduction/model_comparison_study/diagnostics.py",
+    "reproduction/model_comparison_study/plot_results.py",
+    "reproduction/model_comparison_study/protocol.py",
+    "reproduction/model_comparison_study/reference_metadata.json",
+    "reproduction/model_comparison_study/runner.py",
+    "reproduction/model_comparison_study/setup_resources.py",
+    "reproduction/model_comparison_study/support.py",
+    "reproduction/model_comparison_study/worker.py",
+    "reproduction/native_architecture/EXTERNAL_SOURCE.json",
+    "reproduction/native_architecture/accounting.py",
+    "reproduction/native_architecture/models.py",
+    "reproduction/native_architecture/run.py",
+    "reproduction/native_architecture/worker.py",
+    "reproduction/performance/performance_study.py",
+    "reproduction/positive_combination/EXTERNAL_SOURCE.json",
+    "reproduction/positive_combination/accounting.py",
+    "reproduction/positive_combination/models.py",
+    "reproduction/positive_combination/run.py",
+    "reproduction/positive_combination/worker.py",
+    "reproduction/setup_external.py",
+    "reproduction/shared/hellaswag_reference_policy.py",
+    "reproduction/shared/kaggle_staging.py",
+    "reproduction/shared/performance_probe.py"
+  ],
+  "studies": [
+    {
+      "id": "correctness",
+      "notebook": "notebooks/kaggle_correctness_checks.ipynb",
+      "support": "reproduction/correctness",
+      "purpose": "Bounded cache/AMP/resume checks and pilot",
+      "verification": "Original GPU evidence; public layout CPU checked, not rerun on GPU"
+    },
+    {
+      "id": "performance",
+      "notebook": "notebooks/kaggle_performance_study.ipynb",
+      "support": "reproduction/performance",
+      "purpose": "Compilation, overhead, scaling, parity and captures",
+      "verification": "Original GPU evidence; public layout CPU checked, not rerun on GPU"
+    },
+    {
+      "id": "gpu_balance",
+      "notebook": "notebooks/kaggle_gpu_balance.ipynb",
+      "support": "reproduction/gpu_balance",
+      "purpose": "Allocation imbalance diagnostic",
+      "verification": "Original GPU evidence; public layout CPU checked, not rerun on GPU"
+    },
+    {
+      "id": "native_architecture",
+      "notebook": "notebooks/kaggle_native_architecture.ipynb",
+      "support": "reproduction/native_architecture",
+      "purpose": "Individual native architecture substitutions",
+      "verification": "Original GPU evidence; public layout CPU checked, not rerun on GPU"
+    },
+    {
+      "id": "positive_combination",
+      "notebook": "notebooks/kaggle_positive_combination.ipynb",
+      "support": "reproduction/positive_combination",
+      "purpose": "Combined positive changes, all changes and external",
+      "verification": "Original GPU evidence; public layout CPU checked, not rerun on GPU"
+    },
+    {
+      "id": "generation_showcase",
+      "notebook": "notebooks/kaggle_generation_showcase.ipynb",
+      "support": "reproduction/generation_showcase",
+      "purpose": "Recorded text completions",
+      "verification": "Original GPU evidence; public layout CPU checked, not rerun on GPU"
+    },
+    {
+      "id": "generation_head",
+      "notebook": "notebooks/kaggle_generation_head.ipynb",
+      "support": "reproduction/generation_head",
+      "purpose": "Original versus optimized vocabulary projection",
+      "verification": "Original GPU evidence; public layout CPU checked, not rerun on GPU"
+    },
+    {
+      "id": "hellaswag_publication",
+      "notebook": "notebooks/kaggle_hellaswag_publication.ipynb",
+      "support": "reproduction/hellaswag_publication",
+      "purpose": "Evaluator speed/memory and integration",
+      "verification": "Original GPU evidence; public layout CPU checked, not rerun on GPU"
+    },
+    {
+      "id": "model_comparison_study",
+      "notebook": "notebooks/kaggle_model_comparison_study.ipynb",
+      "support": "reproduction/model_comparison_study",
+      "purpose": "Common-B1 model comparison and optional diagnostics",
+      "verification": "Original GPU evidence; public layout CPU checked, not rerun on GPU"
+    }
+  ]
+}

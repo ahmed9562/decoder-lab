@@ -1,0 +1,4 @@
+{
+  "baseline_sha256": "8293d745a6f30e20744e7a0e2694052bb9d9f1ca43e647f3875d82fafd20dbca",
+  "scope": "Frozen current HellaSwag scorer; historical checkpoint and published evaluator unchanged"
+}

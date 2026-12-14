@@ -1,0 +1,54 @@
+{
+  "groups": {
+    "Mutation": {
+      "Environment": {
+        "Setup": [
+          "Mutation",
+          "Setup Linux environment"
+        ],
+        "Status": [
+          "Mutation",
+          "Linux environment status"
+        ],
+        "Cleanup": ["Mutation", "Cleanup Linux environments"]
+      },
+      "Campaigns": {
+        "New": [
+          "Mutation",
+          "New campaign"
+        ],
+        "Select": [
+          "Mutation",
+          "Select campaign"
+        ],
+        "Status": [
+          "Mutation",
+          "Status"
+        ],
+        "Survivor revalidation": [
+          "Mutation",
+          "Advanced",
+          "Prepare survivor revalidation"
+        ],
+        "Check frozen baselines": [
+          "Mutation",
+          "Advanced",
+          "Check frozen baselines"
+        ]
+      },
+      "Run or resume": [
+        "Mutation",
+        "Run or resume"
+      ],
+      "Inspect survivors": [
+        "Mutation",
+        "Inspect survivors"
+      ],
+      "Export report": [
+        "Mutation",
+        "Export report"
+      ]
+    }
+  },
+  "workspace": "decoderlab.code-workspace"
+}

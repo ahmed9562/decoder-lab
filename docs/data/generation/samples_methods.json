@@ -1,0 +1,27 @@
+{
+  "classification": "GPU measured; archived sample text and token IDs inspected on CPU",
+  "evidence_archive": "evidence-08.zip",
+  "archive_sha256": "d64c941f7d3be94ea21f73698f9d182c1917be156579fd1cdac206e68ecc941b",
+  "checkpoint_step": 152588,
+  "parameters": 123551232,
+  "artifact_sha256": {
+    "best.pt": "0bed6f1e4b19a003097b78a40f5cdf6d3cdbd3c0e8fe2b8f8d7dc20c930492da",
+    "config": "03c1308b43e80e85c8bfa2dbdcebd28665d4eae492ef5e652849135605b58366",
+    "tokenizer": "54ef45f447a7ab9921953387f0fdb2f39533ad7dd81bcd8cc6ebb325abba622f"
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "precision": "float32; no autocast",
+  "generated_tokens": 128,
+  "kv_cache": true,
+  "eos_token_id": null,
+  "repetition_penalty": 1.0,
+  "seed_applied": "torch.manual_seed and torch.cuda.manual_seed_all immediately before each generation, after model construction/loading",
+  "prompt_set": "Six educational/expository prompts, each greedy and sampling seeds 42/123; selected in advance, not verified training examples",
+  "displayed": [
+    "libraries-sample-42",
+    "libraries-greedy-42"
+  ],
+  "display_policy": "Exact prefixes of archived continuations, reflowed for display; full unedited 128-token continuations in CSV/JSON. One selected same-prompt illustration, not representative quality evidence.",
+  "reproduction_limits": "CLI command uses the same prompt/decoding settings without seed; low-level guide shows seed timing. Identical output across software/devices or later numerical implementations is not guaranteed. No samples regenerated for documentation."
+}

@@ -1,0 +1,18 @@
+{
+  "captures": [
+    {
+      "mode": "eager",
+      "sha256": "8479864f894b4c1c41989a3921a0d4f49f70821f47e5e36b40dd97b9666d937a",
+      "matched": true
+    },
+    {
+      "mode": "reduce-overhead",
+      "sha256": "351b5cf2bf79a00b4af30214ce81352bc668f1cafd3efddeaec3402e4e5ce5ab",
+      "matched": true
+    }
+  ],
+  "exporter": "Nsight Systems 2026.5.1.161-265138896106v0",
+  "execution": "CPU offline export and SQLite analysis only",
+  "qualification": "Existing graph-level captures, offline CPU export. Graph envelopes are not SM utilization; overlapping durations are not additive. Compute counter jobs were permission-blocked.",
+  "public_export_note": "Calendar timestamps omitted and report/source identifiers normalized for publication; values and artifact digests unchanged. Original records retained privately."
+}

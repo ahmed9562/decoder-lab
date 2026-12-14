@@ -1,0 +1,741 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "Decoder Lab"
+    }
+  ],
+  "settings": {
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.diagnosticMode": "workspace"
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Decoder Lab: Developer tools",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "--menu"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Environment: Verify",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Environment",
+          "Verify",
+          "${input:environmentBackend}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Environment: Set task interpreter",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "--set-python",
+          "${input:taskPython}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Environment: Set CPU test interpreter",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "--set-cpu-python",
+          "${input:taskPython}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Tests: Run suite",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Tests",
+          "${input:testOperation}",
+          "${input:testSuite}",
+          "${input:testCompute}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Tests: Windows compatibility",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Tests",
+          "Windows compatibility",
+          "${input:windowsCompatibility}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Tests: Run by type",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Tests",
+          "Run by type",
+          "${input:testType}",
+          "${input:testCompute}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Coverage: Generate",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Coverage",
+          "Generate",
+          "${input:coverageMode}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Coverage: Rebuild latest coverage report",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Coverage",
+          "Rebuild latest coverage report"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Quality: Check",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Quality",
+          "Check",
+          "${input:qualityCheck}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Quality: Format",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Quality",
+          "Format"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Build: Create",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Build",
+          "Create",
+          "${input:buildFormat}",
+          "--output-path",
+          "${input:buildOutput}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Mutation: Setup Linux environment",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Mutation",
+          "Setup Linux environment",
+          "${input:mutationEnvironment}",
+          "--linux-python",
+          "${input:mutationPython}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Mutation: New campaign",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Mutation",
+          "New campaign",
+          "${input:mutationWorkers}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Mutation",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Mutation",
+          "${input:mutationOperation}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Mutation: Select campaign",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "--campaign",
+          "${input:mutationCampaign}",
+          "Mutation",
+          "Select campaign"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Mutation: Advanced",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Mutation",
+          "Advanced",
+          "${input:mutationAdvanced}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Tests: Rebuild latest report",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Tests",
+          "Rebuild latest report"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Mutation: Inspect survivors",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Mutation",
+          "Inspect survivors",
+          "--inspect-phase",
+          "${input:mutationInspectPhase}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Mutation: Environment cleanup preview",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Mutation",
+          "Cleanup Linux environments",
+          "Preview"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      },
+      {
+        "label": "Decoder Lab: Mutation: Apply reviewed environment cleanup",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "scripts/task_runner.py",
+          "--human",
+          "Mutation",
+          "Cleanup Linux environments",
+          "Apply reviewed plan",
+          "--cleanup-plan",
+          "${input:mutationCleanupToken}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true,
+          "echo": false
+        },
+        "runOptions": {
+          "reevaluateOnRerun": true
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "id": "environmentBackend",
+        "type": "pickString",
+        "description": "Environment: backend to verify",
+        "options": [
+          "CPU",
+          "CUDA"
+        ],
+        "default": "CPU"
+      },
+      {
+        "id": "testOperation",
+        "type": "pickString",
+        "description": "Tests: choose whether to run or preview (first prompt)",
+        "options": [
+          "Run suite",
+          "Preview suite"
+        ],
+        "default": "Run suite"
+      },
+      {
+        "id": "testSuite",
+        "type": "pickString",
+        "description": "Tests: select the suite (after Run or Preview)",
+        "options": [
+          "Quick",
+          "Runtime",
+          "Tooling",
+          "All"
+        ],
+        "default": "Quick"
+      },
+      {
+        "id": "testCompute",
+        "type": "pickString",
+        "description": "Tests: select compute profile (after suite; GPU requires CUDA)",
+        "options": [
+          "CPU only",
+          "GPU only",
+          "CPU + GPU"
+        ],
+        "default": "CPU only"
+      },
+      {
+        "id": "coverageMode",
+        "type": "pickString",
+        "description": "Coverage: complete suite compute profile",
+        "options": [
+          "CPU only",
+          "CPU + GPU"
+        ],
+        "default": "CPU only"
+      },
+      {
+        "id": "testType",
+        "type": "pickString",
+        "description": "Tests: directory-based type",
+        "options": [
+          "Unit",
+          "Integration",
+          "End-to-end",
+          "CLI",
+          "Numerical",
+          "Resilience",
+          "Packaging",
+          "Tooling"
+        ],
+        "default": "Unit"
+      },
+      {
+        "id": "qualityCheck",
+        "type": "pickString",
+        "description": "Quality: check",
+        "options": [
+          "Lint",
+          "Formatting",
+          "Types",
+          "All"
+        ],
+        "default": "Lint"
+      },
+      {
+        "id": "buildFormat",
+        "type": "pickString",
+        "description": "Build: output",
+        "options": [
+          "Source distribution",
+          "Wheel",
+          "Source and wheel",
+          "Reproduction bundle",
+          "Repository ZIP (committed Git tree)"
+        ],
+        "default": "Source distribution"
+      },
+      {
+        "id": "mutationWorkers",
+        "type": "pickString",
+        "description": "Mutation setup: parallel workers",
+        "options": [
+          "4 CPU workers + serial GPU",
+          "2 workers",
+          "1 worker",
+          "4 workers"
+        ],
+        "default": "2 workers"
+      },
+      {
+        "id": "mutationOperation",
+        "type": "pickString",
+        "description": "Mutation: operation",
+        "options": [
+          "Linux environment status",
+          "Status",
+          "Run or resume",
+          "Export report"
+        ],
+        "default": "Run or resume"
+      },
+      {
+        "id": "windowsCompatibility",
+        "type": "pickString",
+        "description": "Windows CPU tests: NVIDIA DLL-lifetime workaround",
+        "options": [
+          "Status",
+          "Enable",
+          "Disable"
+        ],
+        "default": "Status"
+      },
+      {
+        "id": "taskPython",
+        "type": "promptString",
+        "description": "Task Python executable or environment folder (e.g. venv or .venv). Blank clears override.",
+        "default": ""
+      },
+      {
+        "id": "mutationCampaign",
+        "type": "promptString",
+        "description": "Campaign ID or legacy .mutation path. Mutation > Status lists available campaigns.",
+        "default": ""
+      },
+      {
+        "id": "mutationAdvanced",
+        "type": "pickString",
+        "description": "Mutation: advanced operation",
+        "options": [
+          "Prepare survivor revalidation",
+          "Check frozen baselines"
+        ],
+        "default": "Prepare survivor revalidation"
+      },
+      {
+        "id": "mutationEnvironment",
+        "type": "pickString",
+        "description": "Mutation Linux environment: PyTorch profile",
+        "options": [
+          "CPU",
+          "CUDA 12.6"
+        ],
+        "default": "CPU"
+      },
+      {
+        "id": "mutationPython",
+        "type": "promptString",
+        "description": "Installed Linux Python executable (e.g. /usr/bin/python3.14); blank reuses saved/default Python",
+        "default": ""
+      },
+      {
+        "id": "buildOutput",
+        "type": "promptString",
+        "description": "Fresh output directory (or ZIP path for reproduction bundle); blank uses default",
+        "default": ""
+      },
+      {
+        "id": "mutationInspectPhase",
+        "type": "pickString",
+        "description": "auto: ordinary browser or staged combined report; CPU/GPU require staged campaigns",
+        "options": [
+          "auto",
+          "report",
+          "cpu",
+          "gpu"
+        ],
+        "default": "auto"
+      },
+      {
+        "id": "mutationCleanupToken",
+        "type": "promptString",
+        "description": "Confirm environment deletion: enter the token from the reviewed cleanup preview",
+        "default": ""
+      }
+    ]
+  }
+}

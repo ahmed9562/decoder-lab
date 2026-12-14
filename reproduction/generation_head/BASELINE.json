@@ -1,0 +1,5 @@
+{
+  "purpose": "Frozen pre-optimization release model for matched inference comparison",
+  "baseline_model_sha256": "d6d004e04aacad3b2c45377806fcbb09b934917fab62f584f654cd161437e428",
+  "change": "last_token_only before vocabulary projection; no lifetime or cache-storage redesign"
+}

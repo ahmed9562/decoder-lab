@@ -1,0 +1,4 @@
+# Declared core dependency minimums; tokenizers has no declared lower bound.
+torch==2.4.0
+numpy==1.26.0
+pyyaml==6.0

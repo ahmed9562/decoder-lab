@@ -1,0 +1,285 @@
+{
+  "classification": "Measured GPU results; saved records independently checked on CPU",
+  "evidence_archives": [
+    {
+      "id": "evidence-09.zip",
+      "sha256": "70feee976d22ec4fb69239bc5a29b4b9a2b3893a6a6bb069c21b580a5d33285d"
+    },
+    {
+      "id": "evidence-10.zip",
+      "sha256": "2899d35e61d05035f992bb86124f9aacce0a5248dbc3f8268ccff4fa81f020e0"
+    }
+  ],
+  "task": "HellaSwag validation",
+  "examples": 10042,
+  "fewshot": 0,
+  "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "datasets": "4.4.1",
+    "tokenizers": "0.22.2",
+    "lm_eval": "0.4.14.dev0",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "0.36.2"
+  },
+  "dataset_sha256": "d5c08c3e5771307e73886dc9d2744df8ca5f372a7857f32fe77df8c58942f950",
+  "dataset_revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+  "precision": "FP32",
+  "batch_size": 1,
+  "context_cap": 1024,
+  "device": "one Tesla T4",
+  "tokenizers": "Each checkpoint's native tokenizer",
+  "prompt": "Pinned harness HellaSwag process_docs query and cleaned choices",
+  "special_tokens": "No added BOS or chat template; HFLM pair tokenization",
+  "accuracy": "Argmax of continuation summed log likelihood",
+  "acc_norm": "Argmax of summed log likelihood divided by cleaned choice character count, excluding the prepended scoring space",
+  "overflow_candidates": 0,
+  "uncertainty": "10000 paired question-bootstrap draws, seed 42, percentile 95% intervals for DecoderLab minus each reference; exploratory, no multiple-comparison adjustment; not training-seed uncertainty",
+  "models": {
+    "decoderlab": {
+      "hub": "local DecoderLab",
+      "artifacts": {
+        "checkpoint": "0bed6f1e4b19a003097b78a40f5cdf6d3cdbd3c0e8fe2b8f8d7dc20c930492da",
+        "config": "03c1308b43e80e85c8bfa2dbdcebd28665d4eae492ef5e652849135605b58366",
+        "tokenizer": "54ef45f447a7ab9921953387f0fdb2f39533ad7dd81bcd8cc6ebb325abba622f"
+      }
+    },
+    "gpt2": {
+      "hub": "openai-community/gpt2",
+      "artifacts": {
+        "hub": "openai-community/gpt2",
+        "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "files": {
+          "model.safetensors": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+          "README.md": "0fcd631078093c2aa1d93438b898320b8a1167784e2a1ab37b8016e9de8b3c2e",
+          "config.json": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+          "generation_config.json": "ed0b32ac72c0f5f44a719abb2d7786ea5146c871f83717b7f2018065954de02b",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+          "tokenizer_config.json": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+          "vocab.json": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+        }
+      }
+    },
+    "gpt2-muon": {
+      "hub": "muteptr/gpt2-muon-124m",
+      "artifacts": {
+        "hub": "muteptr/gpt2-muon-124m",
+        "revision": "19c56260eee4d2e0ca005cc0adc229ca617d2e8e",
+        "files": {
+          "model.safetensors": "9ce116fa3380c99dbd98b5dd311465fd54ea37815f786248eb6f8ece39f0d8a6",
+          "README.md": "64d9dc2ec1a9c746ea38d13a4bd4fb7f63b14ed9188377c2bcd5af535448d351",
+          "config.json": "0b683d8d8da5f4d33bf81e3502e234a0722c983a1edffb98e3b6eb891b32de2f",
+          "generation_config.json": "abc6598368eb1aa7405bb8a487d037d31d01906e8ff17e86d2e166e0415103e9",
+          "tokenizer.json": "1fe93b6152957cf9cfd6d89002467f789ce8b3f3e000b3a2edf27c808ddd0b9e",
+          "tokenizer_config.json": "53ad5576de3532027a84be39ee5406203ceeaff9a869a9e85b7d6d1dabd1022c"
+        }
+      }
+    },
+    "taby-mm": {
+      "hub": "ravit21/taby-mm",
+      "artifacts": {
+        "hub": "ravit21/taby-mm",
+        "revision": "cc034f37113dce79e2900561ec8ab0b3ef6ecede",
+        "files": {
+          "model.safetensors": "9ac155a2e29f25532f7d7d8b7e28ec1c984f1a80f77593b4bbbced4a746d65fb",
+          "README.md": "de603dd2e65aa5363705fbaff3f9b56c3f1ef8c4fd03c96f3b7ed74489c8b252",
+          "config.json": "98dc9ee5b1fc5fca982df24601cf838d1ed95ecaad7b072426a209d8fae76e95",
+          "generation_config.json": "b9ac69c55055ceaadcb98c91a8fb9bb5520f269206274cbe026fbc9032eb5932",
+          "tokenizer.json": "1fe93b6152957cf9cfd6d89002467f789ce8b3f3e000b3a2edf27c808ddd0b9e",
+          "tokenizer_config.json": "6a3cf458594beb7db07bead5ad98a99f8f769f943d40c9c23d749588d0790637"
+        }
+      }
+    },
+    "smollm2": {
+      "hub": "HuggingFaceTB/SmolLM2-135M",
+      "artifacts": {
+        "hub": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "files": {
+          "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+          "README.md": "d1ba68cae64a89b6b434b11526e6e2271ee5ffd2c914ec35ed515f9d84c6085c",
+          "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+          "generation_config.json": "2056c988e990b0d13670f63f2f3b87b3b6d07edaf7a3416998ba27dab2d8a059",
+          "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+          "special_tokens_map.json": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+          "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "tokenizer_config.json": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+          "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+        }
+      }
+    },
+    "pythia": {
+      "hub": "EleutherAI/pythia-160m",
+      "artifacts": {
+        "hub": "EleutherAI/pythia-160m",
+        "revision": "50f5173d932e8e61f858120bcb800b97af589f46",
+        "files": {
+          "model.safetensors": "29d2e457a664e41c12c735f20a36dc0956a665f614a54ce5db21a32e75965270",
+          "README.md": "af8232060773a3b2a5d36a31a1d5bf5a431bc8f20cf513682c2dca7225e7557b",
+          "config.json": "76eb275107220e450d31258f792a2efcbee109d8b62ae0088260057dec06362f",
+          "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+          "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+          "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+        }
+      }
+    },
+    "opt": {
+      "hub": "facebook/opt-125m",
+      "artifacts": {
+        "hub": "facebook/opt-125m",
+        "revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+        "files": {
+          "pytorch_model.bin": "2d74da6615135c58cf3cf9ad4cb11e7c613ff9e55fe658a47ab83b6c8d1174a9",
+          "LICENSE.md": "11203fa656a6dfd929ded198012b18d5d0f2b95e24d13298be37b70c327329a4",
+          "README.md": "7de0df51ed16643814194409c9d6e1cb928db8bb3e0d16ed29c49cb6390607c0",
+          "config.json": "54162c9cd0377110df1859dfabebb106fc0988c8aadb88207ce1ee0d34985df6",
+          "generation_config.json": "d37de99f9835d7a4d0916257f724504d12c4a668f36a50b2d42e09ba4ebd05d5",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "special_tokens_map.json": "0f3cd5f307a2735cfee31ddf33be88655e8be165ee2cdc26ced966f04258adf0",
+          "tokenizer_config.json": "d1e4185b43a0a06421ab7218d5c1a775350bd13024507b34fbed25dcf6c14c6b",
+          "vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab"
+        }
+      }
+    },
+    "gpt-neo": {
+      "hub": "EleutherAI/gpt-neo-125m",
+      "artifacts": {
+        "hub": "EleutherAI/gpt-neo-125m",
+        "revision": "21def0189f5705e2521767faed922f1f15e7d7db",
+        "files": {
+          "model.safetensors": "52738cbfb54e25a232598242f60ef19ee193d36090b98fe649b10c02724b3521",
+          "README.md": "c76aab9c03b38833cf58c4f30f6a2617b578106fb62f2e52bfc34bfb3d370fda",
+          "config.json": "dace197ce91788731063527367b0a6766d7d3a4ab72c671fabf16dbbf9037e16",
+          "generation_config.json": "a7996263aa24aca6c74d9edfe19dbb3af742c572ada10f73c88c3a5e30ba5c14",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "special_tokens_map.json": "a00e1f660c842693e7f667898759c24eb538c2dbb09b91c22dbde1b45d4cdee8",
+          "tokenizer.json": "f6ed3d307010c244c22aeffbde05f419cf277c23e64cf98b673cac5449cfeff5",
+          "tokenizer_config.json": "fd1d9aed595c7ad9e64cf65c74e94bddc9dc1608e178a4f60380c8373813f30f",
+          "vocab.json": "03087853bc70c618b66e7c7a43e787d2db4c469416beac9a483e53dad1f72f27"
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Training datasets, tokenizers and budgets differ; not a controlled architecture or data-efficiency experiment",
+    "External token budgets are model-card reported; GPT-2 cumulative budget and OPT consumed budget remain unverified",
+    "No contamination audit; one benchmark does not establish general language-model quality",
+    "Model-card scores may use different preprocessing, normalization or evaluation settings"
+  ],
+  "diagnostics": {
+    "decoderlab": {
+      "examples": 128,
+      "requests": 512,
+      "matched_B1_passed": true,
+      "matched_B4_passed": true,
+      "max_abs_B1_B4_likelihood_difference": 4.57763671875e-05,
+      "raw_answers_changed": 0,
+      "normalized_answers_changed": 0,
+      "changed_questions": [],
+      "conditional_padding_precision_ran": false,
+      "conditional_cases": 0,
+      "max_abs_B1_difference_vs_part1_subset": 0.0,
+      "scope": "First fixed subset only; no full-file batch-invariance or independent-forward correctness claim. FP64 changes postprocessing only, not model forward."
+    },
+    "gpt2": {
+      "examples": 128,
+      "requests": 512,
+      "matched_B1_passed": true,
+      "matched_B4_passed": true,
+      "max_abs_B1_B4_likelihood_difference": 0.000408172607421875,
+      "raw_answers_changed": 0,
+      "normalized_answers_changed": 0,
+      "changed_questions": [],
+      "conditional_padding_precision_ran": false,
+      "conditional_cases": 0,
+      "max_abs_B1_difference_vs_part1_subset": 0.0,
+      "scope": "First fixed subset only; no full-file batch-invariance or independent-forward correctness claim. FP64 changes postprocessing only, not model forward."
+    },
+    "gpt2-muon": {
+      "examples": 128,
+      "requests": 512,
+      "matched_B1_passed": true,
+      "matched_B4_passed": true,
+      "max_abs_B1_B4_likelihood_difference": 0.00028228759765625,
+      "raw_answers_changed": 0,
+      "normalized_answers_changed": 0,
+      "changed_questions": [],
+      "conditional_padding_precision_ran": false,
+      "conditional_cases": 0,
+      "max_abs_B1_difference_vs_part1_subset": 0.0,
+      "scope": "First fixed subset only; no full-file batch-invariance or independent-forward correctness claim. FP64 changes postprocessing only, not model forward."
+    },
+    "taby-mm": {
+      "examples": 128,
+      "requests": 512,
+      "matched_B1_passed": true,
+      "matched_B4_passed": true,
+      "max_abs_B1_B4_likelihood_difference": 0.000274658203125,
+      "raw_answers_changed": 0,
+      "normalized_answers_changed": 0,
+      "changed_questions": [],
+      "conditional_padding_precision_ran": false,
+      "conditional_cases": 0,
+      "max_abs_B1_difference_vs_part1_subset": 0.0,
+      "scope": "First fixed subset only; no full-file batch-invariance or independent-forward correctness claim. FP64 changes postprocessing only, not model forward."
+    },
+    "smollm2": {
+      "examples": 128,
+      "requests": 512,
+      "matched_B1_passed": true,
+      "matched_B4_passed": true,
+      "max_abs_B1_B4_likelihood_difference": 9.5367431640625e-05,
+      "raw_answers_changed": 0,
+      "normalized_answers_changed": 0,
+      "changed_questions": [],
+      "conditional_padding_precision_ran": false,
+      "conditional_cases": 0,
+      "max_abs_B1_difference_vs_part1_subset": 0.0,
+      "scope": "First fixed subset only; no full-file batch-invariance or independent-forward correctness claim. FP64 changes postprocessing only, not model forward."
+    },
+    "pythia": {
+      "examples": 128,
+      "requests": 512,
+      "matched_B1_passed": true,
+      "matched_B4_passed": true,
+      "max_abs_B1_B4_likelihood_difference": 0.014352798461914062,
+      "raw_answers_changed": 0,
+      "normalized_answers_changed": 0,
+      "changed_questions": [],
+      "conditional_padding_precision_ran": true,
+      "conditional_cases": 32,
+      "max_abs_B1_difference_vs_part1_subset": 0.0,
+      "scope": "First fixed subset only; no full-file batch-invariance or independent-forward correctness claim. FP64 changes postprocessing only, not model forward."
+    },
+    "opt": {
+      "examples": 128,
+      "requests": 512,
+      "matched_B1_passed": true,
+      "matched_B4_passed": true,
+      "max_abs_B1_B4_likelihood_difference": 3.0517578125e-05,
+      "raw_answers_changed": 0,
+      "normalized_answers_changed": 0,
+      "changed_questions": [],
+      "conditional_padding_precision_ran": false,
+      "conditional_cases": 0,
+      "max_abs_B1_difference_vs_part1_subset": 0.0,
+      "scope": "First fixed subset only; no full-file batch-invariance or independent-forward correctness claim. FP64 changes postprocessing only, not model forward."
+    },
+    "gpt-neo": {
+      "examples": 128,
+      "requests": 512,
+      "matched_B1_passed": true,
+      "matched_B4_passed": true,
+      "max_abs_B1_B4_likelihood_difference": 0.00017547607421875,
+      "raw_answers_changed": 0,
+      "normalized_answers_changed": 0,
+      "changed_questions": [],
+      "conditional_padding_precision_ran": false,
+      "conditional_cases": 0,
+      "max_abs_B1_difference_vs_part1_subset": 0.0,
+      "scope": "First fixed subset only; no full-file batch-invariance or independent-forward correctness claim. FP64 changes postprocessing only, not model forward."
+    }
+  }
+}

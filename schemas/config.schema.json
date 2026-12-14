@@ -1,0 +1,1215 @@
+{
+  "$defs": {
+    "CheckpointFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "directory": {
+          "description": "Output directory for latest/best checkpoints, resolved config and logs. Use a new directory for a new experiment.",
+          "examples": [
+            "runs/pretrain"
+          ],
+          "title": "Directory",
+          "type": "string"
+        },
+        "interval_tokens": {
+          "default": 500,
+          "description": "Full checkpoint interval in tokens; also saved at completion.",
+          "minimum": 1,
+          "title": "Interval Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "directory"
+      ],
+      "title": "CheckpointFileConfig",
+      "type": "object"
+    },
+    "CompileFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "Enable optional PyTorch compilation.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "mode": {
+          "default": "default",
+          "description": "ONLY WHEN enabled is true. PyTorch compilation mode.",
+          "enum": [
+            "default",
+            "reduce-overhead",
+            "max-autotune",
+            "max-autotune-no-cudagraphs"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "title": "CompileFileConfig",
+      "type": "object"
+    },
+    "EvaluationFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_size": {
+          "description": "Sequences per evaluation batch per process. Omit to use training.batch_size. Evaluated sequence slots per split equal batch_size times iterations.",
+          "examples": [
+            4
+          ],
+          "minimum": 1,
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "hellaswag": {
+          "$ref": "#/$defs/HellaSwagFileConfig"
+        },
+        "interval_tokens": {
+          "default": 500,
+          "description": "Evaluate at this token interval and at completion.",
+          "minimum": 1,
+          "title": "Interval Tokens",
+          "type": "integer"
+        },
+        "iterations": {
+          "default": 100,
+          "description": "Evaluation iterations per split per process; each processes one batch. Not necessarily a full dataset pass.",
+          "minimum": 1,
+          "title": "Iterations",
+          "type": "integer"
+        },
+        "precision": {
+          "default": "fp32",
+          "description": "Loss and HellaSwag evaluation precision; independent of training precision.",
+          "enum": [
+            "auto",
+            "fp32",
+            "fp16",
+            "bf16"
+          ],
+          "title": "Precision",
+          "type": "string"
+        }
+      },
+      "title": "EvaluationFileConfig",
+      "type": "object"
+    },
+    "HellaSwagFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_size": {
+          "default": 4,
+          "description": "ONLY WHEN enabled. Model scoring windows per forward pass; independent of training batch size.",
+          "minimum": 1,
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "batching": {
+          "default": "per_example",
+          "description": "ONLY WHEN enabled. Candidate grouping; length_bucketed pools and sorts windows per rank. Batch size counts windows, not questions.",
+          "enum": [
+            "per_example",
+            "cross_example",
+            "length_bucketed"
+          ],
+          "title": "Batching",
+          "type": "string"
+        },
+        "enabled": {
+          "default": false,
+          "description": "Enable separate zero-shot HellaSwag evaluation; best checkpoint still uses validation loss.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "interval_tokens": {
+          "default": 65536,
+          "description": "ONLY WHEN enabled. Independent benchmark interval in training tokens; also runs at completion.",
+          "minimum": 1,
+          "title": "Interval Tokens",
+          "type": "integer"
+        },
+        "max_examples": {
+          "default": 256,
+          "description": "ONLY WHEN enabled. Evaluate the same first N examples each time; 0 means the complete file.",
+          "minimum": 0,
+          "title": "Max Examples",
+          "type": "integer"
+        },
+        "path": {
+          "description": "ONLY WHEN enabled; REQUIRED in that case. Local labeled validation JSONL; download separately, see docs/GUIDE.md.",
+          "examples": [
+            "data/hellaswag/hellaswag_val.jsonl"
+          ],
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "title": "HellaSwagFileConfig",
+      "type": "object"
+    },
+    "ModelFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "block_size": {
+          "default": 256,
+          "description": "Context length in tokens. Prepared split must be longer than this.",
+          "minimum": 1,
+          "title": "Block Size",
+          "type": "integer"
+        },
+        "dropout": {
+          "default": 0.0,
+          "description": "Dropout probability in [0, 1).",
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Dropout",
+          "type": "number"
+        },
+        "embedding_dim": {
+          "default": 192,
+          "description": "Embedding width; must be divisible by heads.",
+          "minimum": 1,
+          "title": "Embedding Dim",
+          "type": "integer"
+        },
+        "heads": {
+          "default": 6,
+          "description": "Attention heads per layer.",
+          "minimum": 1,
+          "title": "Heads",
+          "type": "integer"
+        },
+        "layers": {
+          "default": 6,
+          "description": "Transformer block count.",
+          "minimum": 1,
+          "title": "Layers",
+          "type": "integer"
+        }
+      },
+      "title": "ModelFileConfig",
+      "type": "object"
+    },
+    "MonitoringFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "interval_tokens": {
+          "default": 100,
+          "description": "Performance report interval in tokens.",
+          "minimum": 1,
+          "title": "Interval Tokens",
+          "type": "integer"
+        },
+        "profiling": {
+          "default": false,
+          "description": "Enable detailed timing instrumentation; adds measurement overhead.",
+          "title": "Profiling",
+          "type": "boolean"
+        },
+        "status_interval_seconds": {
+          "default": 5.0,
+          "description": "Dashboard refresh interval in seconds; 0 refreshes every step.",
+          "minimum": 0,
+          "title": "Status Interval Seconds",
+          "type": "number"
+        },
+        "warmup_tokens": {
+          "default": 50,
+          "description": "Performance measurement warmup in tokens.",
+          "minimum": 0,
+          "title": "Warmup Tokens",
+          "type": "integer"
+        }
+      },
+      "title": "MonitoringFileConfig",
+      "type": "object"
+    },
+    "OptimizerFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "betas": {
+          "default": [
+            0.9,
+            0.95
+          ],
+          "description": "Two AdamW decay coefficients, each in [0, 1).",
+          "items": {
+            "exclusiveMaximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Betas",
+          "type": "array"
+        },
+        "gradient_clip_norm": {
+          "default": 1.0,
+          "description": "Global gradient norm limit; 0 disables clipping.",
+          "minimum": 0,
+          "title": "Gradient Clip Norm",
+          "type": "number"
+        },
+        "learning_rate": {
+          "default": 0.0003,
+          "description": "AdamW base learning rate; positive.",
+          "minimum": 1e-30,
+          "title": "Learning Rate",
+          "type": "number"
+        },
+        "weight_decay": {
+          "default": 0.1,
+          "description": "AdamW weight decay.",
+          "minimum": 0,
+          "title": "Weight Decay",
+          "type": "number"
+        }
+      },
+      "title": "OptimizerFileConfig",
+      "type": "object"
+    },
+    "PreparationDataFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "tokenizer_path": {
+          "description": "Existing trained fast BPE tokenizer JSON.",
+          "examples": [
+            "data/tokenizer.json"
+          ],
+          "title": "Tokenizer Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tokenizer_path"
+      ],
+      "title": "PreparationDataFileConfig",
+      "type": "object"
+    },
+    "PreparationOutputFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "directory": {
+          "description": "New shard directory; must NOT already exist.",
+          "examples": [
+            "data/fineweb"
+          ],
+          "title": "Directory",
+          "type": "string"
+        }
+      },
+      "required": [
+        "directory"
+      ],
+      "title": "PreparationOutputFileConfig",
+      "type": "object"
+    },
+    "PreparationSettingsFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_size": {
+          "default": 256,
+          "description": "Documents per tokenization batch; independent of training batch size.",
+          "minimum": 1,
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "dtype": {
+          "default": "uint16",
+          "description": "Unsigned binary token format; vocabulary must fit.",
+          "enum": [
+            "uint16",
+            "uint32"
+          ],
+          "title": "Dtype",
+          "type": "string"
+        },
+        "log_every": {
+          "default": 1000,
+          "description": "Progress interval in documents.",
+          "minimum": 1,
+          "title": "Log Every",
+          "type": "integer"
+        },
+        "target_tokens_per_shard": {
+          "default": 100000000,
+          "description": "Shard target; whole documents may exceed it.",
+          "minimum": 1,
+          "title": "Target Tokens Per Shard",
+          "type": "integer"
+        },
+        "validation_every": {
+          "default": 100,
+          "description": "Every Nth document goes to validation; remaining documents go to training. Both splits must be nonempty.",
+          "minimum": 2,
+          "title": "Validation Every",
+          "type": "integer"
+        }
+      },
+      "title": "PreparationSettingsFileConfig",
+      "type": "object"
+    },
+    "PrepareFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/PreparationDataFileConfig"
+        },
+        "output": {
+          "$ref": "#/$defs/PreparationOutputFileConfig"
+        },
+        "preparation": {
+          "$ref": "#/$defs/PreparationSettingsFileConfig"
+        },
+        "source": {
+          "$ref": "#/$defs/PrepareSourceFileConfig"
+        },
+        "task": {
+          "const": "prepare",
+          "title": "Task",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task",
+        "data",
+        "output"
+      ],
+      "title": "PrepareFileConfig",
+      "type": "object"
+    },
+    "PrepareSourceFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_config": {
+          "default": "sample-10BT",
+          "description": "ONLY WHEN type is fineweb. FineWeb-Edu dataset configuration.",
+          "title": "Dataset Config",
+          "type": "string"
+        },
+        "max_documents": {
+          "description": "Maximum documents. Choose this or max_tokens, not both; omit for no limit.",
+          "examples": [
+            10000
+          ],
+          "minimum": 1,
+          "title": "Max Documents",
+          "type": "integer"
+        },
+        "max_tokens": {
+          "description": "Token budget. Choose this or max_documents, not both; omit for no limit.",
+          "examples": [
+            1000000
+          ],
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "path": {
+          "description": "ONLY WHEN type is local; REQUIRED in that case. Existing .txt or .jsonl file.",
+          "examples": [
+            "corpus.txt"
+          ],
+          "title": "Path",
+          "type": "string"
+        },
+        "revision": {
+          "description": "ONLY WHEN type is fineweb. Hub commit or revision; omit for the current Hub default.",
+          "examples": [
+            "main"
+          ],
+          "title": "Revision",
+          "type": "string"
+        },
+        "split": {
+          "default": "train",
+          "description": "ONLY WHEN type is fineweb. Source dataset split, not the output validation split.",
+          "title": "Split",
+          "type": "string"
+        },
+        "type": {
+          "default": "fineweb",
+          "description": "Source type. Local files have one document per nonempty TXT line or JSONL text field.",
+          "enum": [
+            "fineweb",
+            "local"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "title": "PrepareSourceFileConfig",
+      "type": "object"
+    },
+    "ResolvedFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "compile_mode": {
+          "default": "default",
+          "description": "Resolved compilation mode.",
+          "enum": [
+            "default",
+            "reduce-overhead",
+            "max-autotune",
+            "max-autotune-no-cudagraphs"
+          ],
+          "title": "Compile Mode",
+          "type": "string"
+        },
+        "device": {
+          "description": "Resolved execution device.",
+          "title": "Device",
+          "type": "string"
+        },
+        "hellaswag": {
+          "additionalProperties": true,
+          "description": "Resolved HellaSwag settings.",
+          "title": "Hellaswag",
+          "type": "object"
+        },
+        "sampling_seed": {
+          "description": "Resolved sampling seed.",
+          "minimum": 0,
+          "title": "Sampling Seed",
+          "type": "integer"
+        },
+        "vocab_size": {
+          "description": "Resolved tokenizer vocabulary size.",
+          "minimum": 1,
+          "title": "Vocab Size",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "vocab_size",
+        "sampling_seed"
+      ],
+      "title": "ResolvedFileConfig",
+      "type": "object"
+    },
+    "ResumeCompileFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "description": "Override compilation; omitted means retain saved setting, including true.",
+          "examples": [
+            false
+          ],
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "mode": {
+          "description": "ONLY WHEN effective compilation is enabled. Omit to keep saved mode.",
+          "enum": [
+            "default",
+            "reduce-overhead",
+            "max-autotune",
+            "max-autotune-no-cudagraphs"
+          ],
+          "examples": [
+            "default"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "title": "ResumeCompileFileConfig",
+      "type": "object"
+    },
+    "ResumeDataFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "prefetch_batches": {
+          "description": "Override CPU microbatch queue capacity; 0 disables, omitted retains checkpoint value.",
+          "examples": [
+            8
+          ],
+          "minimum": 0,
+          "title": "Prefetch Batches",
+          "type": "integer"
+        },
+        "preload": {
+          "description": "Override RAM preloading; omit to retain checkpoint setting. Each process loads both splits into its own RAM.",
+          "examples": [
+            true
+          ],
+          "title": "Preload",
+          "type": "boolean"
+        },
+        "preload_workers": {
+          "description": "Override concurrent RAM preload reads; omit to retain saved setting. Only used with preloading.",
+          "examples": [
+            4
+          ],
+          "minimum": 1,
+          "title": "Preload Workers",
+          "type": "integer"
+        },
+        "shards_dir": {
+          "description": "Override relocated prepared data; omit to retain checkpoint path and dataset.",
+          "examples": [
+            "data/fineweb"
+          ],
+          "title": "Shards Dir",
+          "type": "string"
+        }
+      },
+      "title": "ResumeDataFileConfig",
+      "type": "object"
+    },
+    "ResumeEvaluationFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_size": {
+          "description": "Override loss evaluation batch size per process; omit to retain saved setting, including its training-batch fallback.",
+          "examples": [
+            4
+          ],
+          "minimum": 1,
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "hellaswag": {
+          "$ref": "#/$defs/ResumeHellaSwagFileConfig"
+        },
+        "iterations": {
+          "description": "Override evaluation iterations per split per process; omit to retain saved value.",
+          "examples": [
+            100
+          ],
+          "minimum": 1,
+          "title": "Iterations",
+          "type": "integer"
+        },
+        "precision": {
+          "description": "Override loss/HellaSwag evaluation precision; omitted retains saved setting.",
+          "enum": [
+            "auto",
+            "fp32",
+            "fp16",
+            "bf16"
+          ],
+          "examples": [
+            "fp32"
+          ],
+          "title": "Precision",
+          "type": "string"
+        }
+      },
+      "title": "ResumeEvaluationFileConfig",
+      "type": "object"
+    },
+    "ResumeFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ResumeDataFileConfig"
+        },
+        "evaluation": {
+          "$ref": "#/$defs/ResumeEvaluationFileConfig"
+        },
+        "monitoring": {
+          "$ref": "#/$defs/ResumeMonitoringFileConfig"
+        },
+        "optimizer": {
+          "$ref": "#/$defs/ResumeOptimizerFileConfig"
+        },
+        "resume": {
+          "$ref": "#/$defs/ResumeTargetFileConfig"
+        },
+        "runtime": {
+          "$ref": "#/$defs/ResumeRuntimeFileConfig"
+        },
+        "scheduler": {
+          "$ref": "#/$defs/ResumeSchedulerFileConfig"
+        },
+        "task": {
+          "const": "resume",
+          "title": "Task",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task",
+        "resume"
+      ],
+      "title": "ResumeFileConfig",
+      "type": "object"
+    },
+    "ResumeHellaSwagFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_size": {
+          "description": "Override model scoring windows per batch; used when effectively enabled.",
+          "examples": [
+            4
+          ],
+          "minimum": 1,
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "batching": {
+          "description": "Override candidate grouping; omitted retains checkpoint value.",
+          "enum": [
+            "per_example",
+            "cross_example",
+            "length_bucketed"
+          ],
+          "examples": [
+            "length_bucketed"
+          ],
+          "title": "Batching",
+          "type": "string"
+        },
+        "enabled": {
+          "description": "Override HellaSwag enable/disable setting; omitted retains checkpoint value.",
+          "examples": [
+            false
+          ],
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "interval_tokens": {
+          "description": "Override benchmark interval in tokens; used when effectively enabled.",
+          "examples": [
+            65536
+          ],
+          "minimum": 1,
+          "title": "Interval Tokens",
+          "type": "integer"
+        },
+        "max_examples": {
+          "description": "Override example limit; 0 means full file. Used when effectively enabled.",
+          "examples": [
+            256
+          ],
+          "minimum": 0,
+          "title": "Max Examples",
+          "type": "integer"
+        },
+        "path": {
+          "description": "Override relocated labeled validation JSONL. Used when effective HellaSwag setting is enabled.",
+          "examples": [
+            "data/hellaswag/hellaswag_val.jsonl"
+          ],
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "title": "ResumeHellaSwagFileConfig",
+      "type": "object"
+    },
+    "ResumeMonitoringFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "status_interval_seconds": {
+          "description": "Override dashboard interval; 0 refreshes every step, omitted retains saved setting.",
+          "examples": [
+            5.0
+          ],
+          "minimum": 0,
+          "title": "Status Interval Seconds",
+          "type": "number"
+        }
+      },
+      "title": "ResumeMonitoringFileConfig",
+      "type": "object"
+    },
+    "ResumeOptimizerFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "gradient_clip_norm": {
+          "description": "Override clipping threshold; 0 disables, omitted retains saved setting.",
+          "examples": [
+            1.0
+          ],
+          "minimum": 0,
+          "title": "Gradient Clip Norm",
+          "type": "number"
+        }
+      },
+      "title": "ResumeOptimizerFileConfig",
+      "type": "object"
+    },
+    "ResumeRuntimeFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "compile": {
+          "$ref": "#/$defs/ResumeCompileFileConfig"
+        },
+        "device": {
+          "description": "Override device; omit to retain checkpoint setting.",
+          "enum": [
+            "auto",
+            "cpu",
+            "cuda"
+          ],
+          "examples": [
+            "cpu"
+          ],
+          "title": "Device",
+          "type": "string"
+        },
+        "precision": {
+          "description": "Override training precision; omitted retains saved setting.",
+          "enum": [
+            "auto",
+            "fp32",
+            "fp16",
+            "bf16"
+          ],
+          "examples": [
+            "auto"
+          ],
+          "title": "Precision",
+          "type": "string"
+        }
+      },
+      "title": "ResumeRuntimeFileConfig",
+      "type": "object"
+    },
+    "ResumeSchedulerFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "learning_rate": {
+          "description": "Override base rate; omit to retain saved value.",
+          "examples": [
+            0.0001
+          ],
+          "minimum": 1e-30,
+          "title": "Learning Rate",
+          "type": "number"
+        },
+        "min_learning_rate": {
+          "description": "Override minimum rate; omit to retain saved value.",
+          "examples": [
+            1e-05
+          ],
+          "minimum": 0,
+          "title": "Min Learning Rate",
+          "type": "number"
+        },
+        "reset": {
+          "default": false,
+          "description": "Restart schedule over remaining tokens when true; otherwise keep saved progress.",
+          "title": "Reset",
+          "type": "boolean"
+        },
+        "warmup_tokens": {
+          "description": "Override warmup; omitted with reset uses saved warmup, otherwise saved scheduler progress.",
+          "examples": [
+            0
+          ],
+          "minimum": 0,
+          "title": "Warmup Tokens",
+          "type": "integer"
+        }
+      },
+      "title": "ResumeSchedulerFileConfig",
+      "type": "object"
+    },
+    "ResumeTargetFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint_dir": {
+          "description": "Existing directory containing latest.pt, config.yaml and tokenizer.json.",
+          "examples": [
+            "runs/pretrain"
+          ],
+          "title": "Checkpoint Dir",
+          "type": "string"
+        },
+        "total_tokens": {
+          "description": "Total target INCLUDING previously processed tokens; not additional tokens.",
+          "examples": [
+            4915200
+          ],
+          "minimum": 1,
+          "title": "Total Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "checkpoint_dir",
+        "total_tokens"
+      ],
+      "title": "ResumeTargetFileConfig",
+      "type": "object"
+    },
+    "RuntimeFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "compile": {
+          "$ref": "#/$defs/CompileFileConfig"
+        },
+        "device": {
+          "default": "auto",
+          "description": "auto uses CUDA when available, otherwise CPU. Precision is controlled separately by runtime.precision.",
+          "enum": [
+            "auto",
+            "cpu",
+            "cuda"
+          ],
+          "title": "Device",
+          "type": "string"
+        },
+        "precision": {
+          "default": "auto",
+          "description": "Training precision. auto preserves CUDA fp16 / CPU fp32. Explicit fp16/bf16 require CUDA; bf16 also requires hardware support.",
+          "enum": [
+            "auto",
+            "fp32",
+            "fp16",
+            "bf16"
+          ],
+          "title": "Precision",
+          "type": "string"
+        }
+      },
+      "title": "RuntimeFileConfig",
+      "type": "object"
+    },
+    "SamplingFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "shuffle": {
+          "default": true,
+          "description": "ONLY WHEN strategy is epoch. Shuffle the sequence order each epoch.",
+          "title": "Shuffle",
+          "type": "boolean"
+        },
+        "strategy": {
+          "default": "epoch",
+          "description": "epoch visits every sequence before repeating; random samples windows with replacement. Both use training.seed.",
+          "enum": [
+            "epoch",
+            "random"
+          ],
+          "title": "Strategy",
+          "type": "string"
+        }
+      },
+      "title": "SamplingFileConfig",
+      "type": "object"
+    },
+    "SchedulerFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "min_learning_rate": {
+          "default": 3e-05,
+          "description": "Minimum learning rate; cannot exceed the base rate.",
+          "minimum": 0,
+          "title": "Min Learning Rate",
+          "type": "number"
+        },
+        "type": {
+          "const": "cosine",
+          "default": "cosine",
+          "description": "Learning-rate schedule.",
+          "title": "Type",
+          "type": "string"
+        },
+        "warmup_tokens": {
+          "default": 200000000,
+          "description": "Warmup budget in tokens; 0 disables warmup.",
+          "minimum": 0,
+          "title": "Warmup Tokens",
+          "type": "integer"
+        }
+      },
+      "title": "SchedulerFileConfig",
+      "type": "object"
+    },
+    "SourceFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_config": {
+          "default": "sample-10BT",
+          "description": "ONLY WHEN type is fineweb. FineWeb-Edu dataset configuration.",
+          "title": "Dataset Config",
+          "type": "string"
+        },
+        "max_documents": {
+          "description": "Maximum documents. Choose this or max_tokens, not both; omit for no limit.",
+          "examples": [
+            10000
+          ],
+          "minimum": 1,
+          "title": "Max Documents",
+          "type": "integer"
+        },
+        "max_tokens": {
+          "description": "Token budget. Choose this or max_documents, not both; omit for no limit.",
+          "examples": [
+            1000000
+          ],
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "path": {
+          "description": "ONLY WHEN type is local; REQUIRED in that case. Existing .txt or .jsonl file.",
+          "examples": [
+            "corpus.txt"
+          ],
+          "title": "Path",
+          "type": "string"
+        },
+        "revision": {
+          "description": "ONLY WHEN type is fineweb. Hub commit or revision; omit for the current Hub default.",
+          "examples": [
+            "main"
+          ],
+          "title": "Revision",
+          "type": "string"
+        },
+        "type": {
+          "default": "fineweb",
+          "description": "Source type. Local files have one document per nonempty TXT line or JSONL text field.",
+          "enum": [
+            "fineweb",
+            "local"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "title": "SourceFileConfig",
+      "type": "object"
+    },
+    "TokenizerFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "output": {
+          "$ref": "#/$defs/TokenizerOutputFileConfig"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceFileConfig"
+        },
+        "task": {
+          "const": "tokenizer",
+          "title": "Task",
+          "type": "string"
+        },
+        "tokenizer": {
+          "$ref": "#/$defs/TokenizerFileSettings"
+        }
+      },
+      "required": [
+        "task",
+        "tokenizer",
+        "output"
+      ],
+      "title": "TokenizerFileConfig",
+      "type": "object"
+    },
+    "TokenizerFileSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "min_frequency": {
+          "default": 1,
+          "description": "Minimum BPE pair frequency for a merge.",
+          "minimum": 1,
+          "title": "Min Frequency",
+          "type": "integer"
+        },
+        "vocab_size": {
+          "description": "Target fast BPE vocabulary including 7 reserved tokens; learned vocabulary may be smaller.",
+          "examples": [
+            8192
+          ],
+          "minimum": 7,
+          "title": "Vocab Size",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "vocab_size"
+      ],
+      "title": "TokenizerFileSettings",
+      "type": "object"
+    },
+    "TokenizerOutputFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "tokenizer_path": {
+          "description": "Output tokenizer JSON. Parent folders are created; existing file can be overwritten.",
+          "examples": [
+            "data/tokenizer.json"
+          ],
+          "title": "Tokenizer Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tokenizer_path"
+      ],
+      "title": "TokenizerOutputFileConfig",
+      "type": "object"
+    },
+    "TrainDataFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "prefetch_batches": {
+          "default": 0,
+          "description": "Background CPU queue capacity in microbatches per process. 0 disables; try 8 with preload false to bound RAM. Data prep timing measures consumer wait with this enabled.",
+          "minimum": 0,
+          "title": "Prefetch Batches",
+          "type": "integer"
+        },
+        "preload": {
+          "default": false,
+          "description": "Load both train and validation token shards fully into RAM at startup. False uses memory mapping and OS caching. Each distributed process loads its own copy; allow RAM for training and the OS too.",
+          "title": "Preload",
+          "type": "boolean"
+        },
+        "preload_workers": {
+          "default": 4,
+          "description": "Concurrent shard reads when preload is true; capped at shard count. 1 reads serially (may suit HDDs); 4 can help SSDs. No effect with memory mapping.",
+          "minimum": 1,
+          "title": "Preload Workers",
+          "type": "integer"
+        },
+        "sampling": {
+          "$ref": "#/$defs/SamplingFileConfig"
+        },
+        "shards_dir": {
+          "description": "Existing prepared directory containing train/ and validation/; no preprocessing occurs during training.",
+          "examples": [
+            "data/fineweb"
+          ],
+          "title": "Shards Dir",
+          "type": "string"
+        },
+        "tokenizer_path": {
+          "description": "Existing tokenizer JSON matching the prepared shards.",
+          "examples": [
+            "data/tokenizer.json"
+          ],
+          "title": "Tokenizer Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tokenizer_path",
+        "shards_dir"
+      ],
+      "title": "TrainDataFileConfig",
+      "type": "object"
+    },
+    "TrainFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "checkpoint": {
+          "$ref": "#/$defs/CheckpointFileConfig"
+        },
+        "data": {
+          "$ref": "#/$defs/TrainDataFileConfig"
+        },
+        "evaluation": {
+          "$ref": "#/$defs/EvaluationFileConfig"
+        },
+        "model": {
+          "$ref": "#/$defs/ModelFileConfig"
+        },
+        "monitoring": {
+          "$ref": "#/$defs/MonitoringFileConfig"
+        },
+        "optimizer": {
+          "$ref": "#/$defs/OptimizerFileConfig"
+        },
+        "resolved": {
+          "$ref": "#/$defs/ResolvedFileConfig"
+        },
+        "runtime": {
+          "$ref": "#/$defs/RuntimeFileConfig"
+        },
+        "scheduler": {
+          "$ref": "#/$defs/SchedulerFileConfig"
+        },
+        "task": {
+          "const": "train",
+          "title": "Task",
+          "type": "string"
+        },
+        "training": {
+          "$ref": "#/$defs/TrainingFileConfig"
+        }
+      },
+      "required": [
+        "task",
+        "data",
+        "training",
+        "checkpoint"
+      ],
+      "title": "TrainFileConfig",
+      "type": "object"
+    },
+    "TrainingFileConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_size": {
+          "default": 64,
+          "description": "Sequences per microbatch per process.",
+          "minimum": 1,
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "gradient_accumulation_steps": {
+          "default": 1,
+          "description": "Microbatches per optimizer update.",
+          "minimum": 1,
+          "title": "Gradient Accumulation Steps",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 1337,
+          "description": "Shared seed for model initialization, dropout and both sampling strategies; ranks use deterministic offsets for model RNG.",
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "total_tokens": {
+          "description": "Total token target; whole optimizer steps can round this upward. Literal integer, no expressions.",
+          "examples": [
+            1638400
+          ],
+          "minimum": 1,
+          "title": "Total Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_tokens"
+      ],
+      "title": "TrainingFileConfig",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "discriminator": {
+    "mapping": {
+      "prepare": "#/$defs/PrepareFileConfig",
+      "resume": "#/$defs/ResumeFileConfig",
+      "tokenizer": "#/$defs/TokenizerFileConfig",
+      "train": "#/$defs/TrainFileConfig"
+    },
+    "propertyName": "task"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/TrainFileConfig"
+    },
+    {
+      "$ref": "#/$defs/ResumeFileConfig"
+    },
+    {
+      "$ref": "#/$defs/TokenizerFileConfig"
+    },
+    {
+      "$ref": "#/$defs/PrepareFileConfig"
+    }
+  ],
+  "title": "DecoderLab configuration"
+}

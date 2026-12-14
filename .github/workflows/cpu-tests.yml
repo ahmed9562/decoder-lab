@@ -1,0 +1,210 @@
+name: CPU verification
+
+'on':
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpu-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CUDA_VISIBLE_DEVICES: '-1'
+  DECODERLAB_DDP_CPU: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  HF_HUB_OFFLINE: '1'
+  HF_DATASETS_OFFLINE: '1'
+  TRANSFORMERS_OFFLINE: '1'
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  quick:
+    name: Quick CPU checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-cpu
+      - name: Run quick tier
+        run: |
+          mkdir -p test-results/quick
+          set -euo pipefail
+          python scripts/testing/run_cpu_regression.py --tier quick --explicit-cpu-mode -ra -p no:cacheprovider -W error --basetemp="${RUNNER_TEMP}/decoderlab-quick" 2>&1 | tee test-results/quick/console.log
+      - name: Retain test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu-quick
+          path: |
+            test-results/quick/
+          retention-days: 14
+          if-no-files-found: warn
+
+  core:
+    name: Core CPU checks
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-cpu
+        with:
+          extras: dev,data-prep
+      - name: Run core tier
+        run: |
+          mkdir -p test-results/core
+          set -euo pipefail
+          python scripts/testing/run_cpu_regression.py --tier core --explicit-cpu-mode -ra -p no:cacheprovider -W error --basetemp="${RUNNER_TEMP}/decoderlab-core" 2>&1 | tee test-results/core/console.log
+      - name: Retain test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu-core
+          path: |
+            test-results/core/
+          retention-days: 14
+          if-no-files-found: warn
+
+  tooling:
+    name: Tooling checks
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-cpu
+        with:
+          extras: dev,ui
+      - name: Run tooling tier
+        run: |
+          mkdir -p test-results/tooling
+          set -euo pipefail
+          python scripts/testing/run_cpu_regression.py --tier tooling --explicit-cpu-mode -ra -p no:cacheprovider -W error --basetemp="${RUNNER_TEMP}/decoderlab-tooling" 2>&1 | tee test-results/tooling/console.log
+      - name: Retain test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu-tooling
+          path: |
+            test-results/tooling/
+          retention-days: 14
+          if-no-files-found: warn
+
+  full:
+    name: Full monolithic CPU suite
+    if: github.event_name != 'pull_request'
+    needs: [core, tooling, compatibility, packages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-cpu
+        with:
+          extras: dev,data-prep,ui
+      - name: Run full tier
+        run: |
+          mkdir -p test-results/full
+          set -euo pipefail
+          python scripts/testing/run_cpu_regression.py --coverage-dashboard --explicit-cpu-mode -ra -p no:cacheprovider -W error --basetemp="${RUNNER_TEMP}/decoderlab-full" 2>&1 | tee test-results/full/console.log
+      - name: Retain test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu-full
+          path: |
+            test-results/full/
+            test-results/coverage/
+          retention-days: 14
+          if-no-files-found: warn
+
+  compatibility:
+    name: Core / ${{ matrix.label }}
+    needs: quick
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: linux-minimum
+            os: ubuntu-latest
+            python: '3.10'
+            torch: torch==2.4.0
+            constraints: .github/constraints/minimum.txt
+          - label: windows-current
+            os: windows-latest
+            python: '3.12'
+            torch: torch>=2.4
+            constraints: ''
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-cpu
+        with:
+          python-version: ${{ matrix.python }}
+          torch-spec: ${{ matrix.torch }}
+          constraints: ${{ matrix.constraints }}
+          extras: dev,data-prep
+      - name: Run compatibility core suite
+        run: |
+          mkdir -p test-results/core
+          set -euo pipefail
+          python scripts/testing/run_cpu_regression.py --tier core --explicit-cpu-mode -ra -p no:cacheprovider -W error --basetemp="${RUNNER_TEMP}/decoderlab-compatibility" 2>&1 | tee test-results/core/console.log
+      - name: Retain compatibility evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compatibility-${{ matrix.label }}
+          path: test-results/core/
+          retention-days: 14
+          if-no-files-found: warn
+
+  packages:
+    name: Clean wheel and sdist installation
+    needs: quick
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build and verify installed distributions
+        run: |
+          mkdir -p test-results/packages
+          set -euo pipefail
+          {
+            python -m pip install 'build>=1.2' 'setuptools>=77'
+            python scripts/packaging/build_release.py --no-isolation --outdir dist/ci
+            python scripts/packaging/smoke_installed.py --artifact dist/ci/decoder_lab-0.1.0-py3-none-any.whl --work "${RUNNER_TEMP}/decoderlab-wheel" --report test-results/packages/wheel.json
+            python scripts/packaging/smoke_installed.py --artifact dist/ci/decoder_lab-0.1.0.tar.gz --work "${RUNNER_TEMP}/decoderlab-sdist" --report test-results/packages/sdist.json
+          } 2>&1 | tee test-results/packages/console.log
+      - name: Retain package evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: test-results/packages/
+          retention-days: 14
+          if-no-files-found: warn

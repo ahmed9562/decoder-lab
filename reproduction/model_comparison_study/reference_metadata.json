@@ -1,0 +1,50 @@
+{
+  "decoderlab": {
+    "dataset": "FineWeb-Edu",
+    "training_tokens": "10.00B",
+    "budget_status": "Verified run counter",
+    "group": "FineWeb-Edu peers"
+  },
+  "gpt2-muon": {
+    "dataset": "FineWeb-Edu",
+    "training_tokens": "10B",
+    "budget_status": "Model-card reported",
+    "group": "FineWeb-Edu peers"
+  },
+  "taby-mm": {
+    "dataset": "FineWeb-Edu",
+    "training_tokens": "14.94B",
+    "budget_status": "Model-card reported",
+    "group": "FineWeb-Edu peers"
+  },
+  "gpt2": {
+    "dataset": "WebText",
+    "training_tokens": "Unverified",
+    "budget_status": "Cumulative training budget not established",
+    "group": "Historical reference"
+  },
+  "opt": {
+    "dataset": "OPT mixture",
+    "training_tokens": "Unverified",
+    "budget_status": "180B corpus tokens reported; cumulative processed budget not verified here",
+    "group": "Broader references"
+  },
+  "gpt-neo": {
+    "dataset": "The Pile",
+    "training_tokens": "300B",
+    "budget_status": "Model-card reported",
+    "group": "Broader references"
+  },
+  "pythia": {
+    "dataset": "The Pile (non-deduplicated)",
+    "training_tokens": "299.89B",
+    "budget_status": "Model-card reported",
+    "group": "Broader references"
+  },
+  "smollm2": {
+    "dataset": "FineWeb-Edu / DCLM / code mixture",
+    "training_tokens": "2T",
+    "budget_status": "Model-card reported",
+    "group": "Broader references"
+  }
+}

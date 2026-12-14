@@ -1,0 +1,71 @@
+{
+  "scope": {
+    "sampling_data": [
+      "data/sampling.py",
+      "data/datasets.py",
+      "data/prefetch.py",
+      "data/loading.py"
+    ],
+    "model_generation": [
+      "model.py",
+      "generation/sampling.py",
+      "generation/processors.py",
+      "generation/warpers.py"
+    ],
+    "checkpoint_resume": [
+      "checkpoints/io.py",
+      "tokenizer/identity.py",
+      "checkpoints/loading.py",
+      "checkpoints/saving.py",
+      "runtime/device.py",
+      "runtime/rng.py",
+      "training/checkpoint.py",
+      "training/factory.py",
+      "training/initialization.py",
+      "training/resume.py"
+    ],
+    "training_accounting": [
+      "training/context.py",
+      "training/step.py",
+      "training/scheduling.py",
+      "training/lr_scheduler.py",
+      "training/loop.py",
+      "runtime/precision.py",
+      "runtime/distributed.py"
+    ],
+    "evaluation": [
+      "evaluation/hellaswag.py",
+      "evaluation/validation.py",
+      "training/evaluation.py"
+    ]
+  },
+  "support_files": [
+    "reproduction/shared/hellaswag_reference_policy.py"
+  ],
+  "gpu_compile_preflight": [
+    "tests/integration/training/test_training_runtime.py::test_compiled_cuda_iterations_keep_outputs_valid"
+  ],
+  "tests": [
+    "tests/integration/data/test_sampling.py",
+    "tests/integration/data/test_data.py",
+    "tests/resilience/test_data_integrity.py",
+    "tests/integration/data/test_prefetch.py",
+    "tests/integration/data/test_preload.py",
+    "tests/numerical/test_model.py",
+    "tests/numerical/test_generation_head.py",
+    "tests/unit/test_generation_controls.py",
+    "tests/resilience/test_checkpoint_resume_correctness.py",
+    "tests/e2e/test_pipeline.py",
+    "tests/unit/test_scheduler_boundaries.py",
+    "tests/integration/training/test_training_runtime.py",
+    "tests/integration/training/test_output_integration.py",
+    "tests/unit/test_ddp_device.py",
+    "tests/integration/training/test_evaluation_runtime.py",
+    "tests/integration/training/test_evaluation_config.py",
+    "tests/numerical/test_hellaswag.py",
+    "tests/numerical/test_hellaswag_optimized.py",
+    "tests/integration/training/test_runtime_settings.py",
+    "tests/integration/training/test_execution_paths.py",
+    "tests/cli/test_config_options.py"
+  ]
+}

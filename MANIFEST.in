@@ -1,0 +1,75 @@
+include README.md LICENSE decoderlab.code-workspace
+include .markdownlint.json package.json package-lock.json
+include .gitignore
+include .gitattributes
+include .vscode/settings.json .vscode/extensions.json
+recursive-include configs *.yaml
+recursive-include examples *.py
+recursive-include scripts *.py
+include configs/mutation.json configs/dev_tools.json
+recursive-include tests *.py
+recursive-include notebooks *.ipynb
+include reproduction/generation_head/BASELINE.json
+include reproduction/generation_head/baseline_model.txt
+include reproduction/generation_head/models.py
+include reproduction/generation_head/runner.py
+include reproduction/generation_head/support.py
+include reproduction/generation_head/worker.py
+include reproduction/generation_showcase/runner.py
+include reproduction/hellaswag_publication/BASELINE.json
+include reproduction/hellaswag_publication/accounting.py
+include reproduction/hellaswag_publication/baseline_hellaswag.txt
+include reproduction/hellaswag_publication/cycle_base.py
+include reproduction/hellaswag_publication/engine.py
+include reproduction/hellaswag_publication/integration.py
+include reproduction/hellaswag_publication/plot_results.py
+include reproduction/hellaswag_publication/protocol.py
+include reproduction/hellaswag_publication/runner.py
+include reproduction/hellaswag_publication/support.py
+include reproduction/hellaswag_publication/worker.py
+include reproduction/manifest.json
+include reproduction/model_comparison_study/adapter.py
+include reproduction/model_comparison_study/diagnostics.py
+include reproduction/model_comparison_study/plot_results.py
+include reproduction/model_comparison_study/protocol.py
+include reproduction/model_comparison_study/reference_metadata.json
+include reproduction/model_comparison_study/runner.py
+include reproduction/model_comparison_study/setup_resources.py
+include reproduction/model_comparison_study/support.py
+include reproduction/model_comparison_study/worker.py
+include reproduction/native_architecture/EXTERNAL_SOURCE.json
+include reproduction/native_architecture/accounting.py
+include reproduction/native_architecture/models.py
+include reproduction/native_architecture/run.py
+include reproduction/native_architecture/worker.py
+include reproduction/positive_combination/EXTERNAL_SOURCE.json
+include reproduction/positive_combination/accounting.py
+include reproduction/positive_combination/models.py
+include reproduction/positive_combination/run.py
+include reproduction/positive_combination/worker.py
+include reproduction/setup_external.py
+include docs/GUIDE.md docs/ARCHITECTURE.md docs/RESULTS.md docs/MODEL_CARD.md
+include docs/REPRODUCING.md
+include docs/ARTIFACTS.md
+include docs/DEVELOPMENT.md docs/QUICKSTART.md
+include docs/MUTATION_TESTING.md
+recursive-include docs/assets *.png *.svg
+recursive-include docs/data *.csv *.json
+
+recursive-include .github *.yml *.yaml *.txt
+
+include reproduction/analysis/analyze_reproduction.py
+include reproduction/analysis/reproduction_records.py
+include reproduction/analysis/analyze_nsight_sqlite.py
+include reproduction/shared/kaggle_staging.py
+include reproduction/shared/performance_probe.py
+include reproduction/shared/hellaswag_reference_policy.py
+include reproduction/correctness/kaggle_experiments.py
+include reproduction/correctness/gpu_checks.py
+include reproduction/correctness/gpu_rng_resume.py
+include reproduction/correctness/harness_parity.py
+include reproduction/performance/performance_study.py
+include reproduction/gpu_balance/gpu_balance_study.py
+include reproduction/gpu_balance/gpu_balance_worker.py
+
+recursive-include schemas *.json

@@ -1,0 +1,3 @@
+# Keep checkout bytes identical to the verified source/reproduction packages.
+# Frozen baseline hashes must not depend on global core.autocrlf settings.
+* -text

@@ -1,0 +1,209 @@
+# yaml-language-server: $schema=../schemas/config.schema.json
+## DecoderLab resume configuration
+## Documentation uses ## blocks. Single-# parameter lines are disabled examples.
+## Required values are examples: set them for your data/run.
+## Optional active values equal loader defaults; remove them to use those defaults.
+## Uncomment a disabled parent section AND its chosen parameter lines together.
+## ONLY WHEN fields must be removed/commented when their controlling value changes.
+## Omitted resume overrides retain saved settings; explicit null is rejected.
+## Paths are relative to the working directory, not this file.
+## Use literal values only. Expressions/interpolation are not supported.
+
+##
+## REQUIRED: command stage; this template is for resume.
+## Choices: train | resume | tokenizer | prepare
+##
+task: resume
+
+##
+## Resume
+##
+resume:
+  ##
+  ## REQUIRED; shown value is an example.
+  ## Existing directory containing latest.pt, config.yaml and tokenizer.json.
+  ##
+  checkpoint_dir: "runs/pretrain"
+  ##
+  ## REQUIRED; shown value is an example.
+  ## Total target INCLUDING previously processed tokens; not additional tokens.
+  ## Minimum: 1
+  ##
+  total_tokens: 4915200
+
+##
+## Data
+##
+# data:
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override relocated prepared data; omit to retain checkpoint path and dataset.
+  ##
+  # shards_dir: "data/fineweb"
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override CPU microbatch queue capacity; 0 disables, omitted retains checkpoint value.
+  ## Minimum: 0
+  ##
+  # prefetch_batches: 8
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override RAM preloading; omit to retain checkpoint setting. Each process loads both
+  ## splits into its own RAM.
+  ##
+  # preload: true
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override concurrent RAM preload reads; omit to retain saved setting. Only used with
+  ## preloading.
+  ## Minimum: 1
+  ##
+  # preload_workers: 4
+
+##
+## Optimizer
+##
+# optimizer:
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override clipping threshold; 0 disables, omitted retains saved setting.
+  ## Minimum: 0
+  ##
+  # gradient_clip_norm: 1.0
+
+##
+## Monitoring
+##
+# monitoring:
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override dashboard interval; 0 refreshes every step, omitted retains saved setting.
+  ## Minimum: 0
+  ##
+  # status_interval_seconds: 5.0
+
+##
+## Runtime
+##
+# runtime:
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override training precision; omitted retains saved setting.
+  ## Choices: auto | fp32 | fp16 | bf16
+  ##
+  # precision: "auto"
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override device; omit to retain checkpoint setting.
+  ## Choices: auto | cpu | cuda
+  ##
+  # device: "cpu"
+
+  ##
+  ## Compile
+  ##
+  # compile:
+    ##
+    ## OPTIONAL; omit to retain checkpoint value.
+    ## Override compilation; omitted means retain saved setting, including true.
+    ##
+    # enabled: false
+    ##
+    ## OPTIONAL; omit to retain checkpoint value.
+    ## ONLY WHEN effective compilation is enabled. Omit to keep saved mode.
+    ## Choices: default | reduce-overhead | max-autotune | max-autotune-no-cudagraphs
+    ##
+    # mode: "default"
+
+##
+## Evaluation
+##
+# evaluation:
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override loss/HellaSwag evaluation precision; omitted retains saved setting.
+  ## Choices: auto | fp32 | fp16 | bf16
+  ##
+  # precision: "fp32"
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override evaluation iterations per split per process; omit to retain saved value.
+  ## Minimum: 1
+  ##
+  # iterations: 100
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override loss evaluation batch size per process; omit to retain saved setting, including
+  ## its training-batch fallback.
+  ## Minimum: 1
+  ##
+  # batch_size: 4
+
+  ##
+  ## Hellaswag
+  ##
+  # hellaswag:
+    ##
+    ## OPTIONAL; omit to retain checkpoint value.
+    ## Override HellaSwag enable/disable setting; omitted retains checkpoint value.
+    ##
+    # enabled: false
+    ##
+    ## OPTIONAL; omit to retain checkpoint value.
+    ## Override relocated labeled validation JSONL. Used when effective HellaSwag setting is
+    ## enabled.
+    ##
+    # path: "data/hellaswag/hellaswag_val.jsonl"
+    ##
+    ## OPTIONAL; omit to retain checkpoint value.
+    ## Override benchmark interval in tokens; used when effectively enabled.
+    ## Minimum: 1
+    ##
+    # interval_tokens: 65536
+    ##
+    ## OPTIONAL; omit to retain checkpoint value.
+    ## Override candidate grouping; omitted retains checkpoint value.
+    ## Choices: per_example | cross_example | length_bucketed
+    ##
+    # batching: "length_bucketed"
+    ##
+    ## OPTIONAL; omit to retain checkpoint value.
+    ## Override example limit; 0 means full file. Used when effectively enabled.
+    ## Minimum: 0
+    ##
+    # max_examples: 256
+    ##
+    ## OPTIONAL; omit to retain checkpoint value.
+    ## Override model scoring windows per batch; used when effectively enabled.
+    ## Minimum: 1
+    ##
+    # batch_size: 4
+
+##
+## Scheduler
+##
+scheduler:
+  ##
+  ## OPTIONAL; default: false.
+  ## Restart schedule over remaining tokens when true; otherwise keep saved progress.
+  ##
+  reset: false
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override base rate; omit to retain saved value.
+  ## Minimum: 1e-30
+  ##
+  # learning_rate: 0.0001
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override warmup; omitted with reset uses saved warmup, otherwise saved scheduler
+  ## progress.
+  ## Minimum: 0
+  ##
+  # warmup_tokens: 0
+  ##
+  ## OPTIONAL; omit to retain checkpoint value.
+  ## Override minimum rate; omit to retain saved value.
+  ## Minimum: 0
+  ##
+  # min_learning_rate: 1.0e-05

@@ -1,0 +1,44 @@
+name: Set up CPU tests
+description: Install a CPU-only PyTorch build and the requested project test dependencies.
+inputs:
+  extras:
+    description: Project extras to install for this job.
+    required: false
+    default: dev
+  python-version:
+    description: Python version for this job.
+    default: "3.12"
+  torch-spec:
+    description: CPU PyTorch requirement.
+    default: "torch>=2.4"
+  constraints:
+    description: Additional pip constraints file, if needed.
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: pip
+        cache-dependency-path: pyproject.toml
+    - name: Install CPU PyTorch
+      shell: bash
+      env:
+        TORCH_SPEC: ${{ inputs.torch-spec }}
+      run: python -m pip install "$TORCH_SPEC" --index-url https://download.pytorch.org/whl/cpu
+    - name: Install test dependencies
+      shell: bash
+      env:
+        DECODERLAB_CI_EXTRAS: ${{ inputs.extras }}
+        PIP_CONSTRAINT: ${{ inputs.constraints }}
+      run: python -m pip install -e ".[${DECODERLAB_CI_EXTRAS}]"
+    - name: Verify CPU environment
+      shell: bash
+      run: |
+        python - <<'PY'
+        import torch
+        assert torch.version.cuda is None, "CI requires the CPU-only PyTorch build"
+        assert not torch.cuda.is_initialized()
+        print("PyTorch:", torch.__version__, "| CPU-only build verified")
+        PY

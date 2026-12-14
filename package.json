@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "markdownlint-cli": "^0.50.0"
+  },
+  "private": true,
+  "scripts": {
+    "lint:md": "markdownlint README.md \"docs/*.md\""
+  }
+}

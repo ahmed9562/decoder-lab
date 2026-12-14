@@ -1,0 +1,156 @@
+{
+  "gpt2": {
+    "correct": {
+      "difference_percentage_points": 1.2348137821151164,
+      "ci95_percentage_points": [
+        0.7169886476797451,
+        1.752638916550488
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    },
+    "normalized_correct": {
+      "difference_percentage_points": 3.5251941844254135,
+      "ci95_percentage_points": [
+        2.8281218880701053,
+        4.222266480780721
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    }
+  },
+  "gpt2-muon": {
+    "correct": {
+      "difference_percentage_points": -0.5676160127464649,
+      "ci95_percentage_points": [
+        -1.025692093208524,
+        -0.1095399322844055
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    },
+    "normalized_correct": {
+      "difference_percentage_points": 0.5377414857598087,
+      "ci95_percentage_points": [
+        -0.059749053973312094,
+        1.1454391555467003
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    }
+  },
+  "taby-mm": {
+    "correct": {
+      "difference_percentage_points": -0.6970722963553078,
+      "ci95_percentage_points": [
+        -1.1651065524795858,
+        -0.23899621589324838
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    },
+    "normalized_correct": {
+      "difference_percentage_points": 0.12945628360884284,
+      "ci95_percentage_points": [
+        -0.4879506074487154,
+        0.7369049990041825
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    }
+  },
+  "smollm2": {
+    "correct": {
+      "difference_percentage_points": -5.367456681935869,
+      "ci95_percentage_points": [
+        -5.945279824736108,
+        -4.799840669189404
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    },
+    "normalized_correct": {
+      "difference_percentage_points": -8.45449113722366,
+      "ci95_percentage_points": [
+        -9.181437960565624,
+        -7.737253535152363
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    }
+  },
+  "pythia": {
+    "correct": {
+      "difference_percentage_points": 1.7725552678749252,
+      "ci95_percentage_points": [
+        1.254730133439554,
+        2.300338577972515
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    },
+    "normalized_correct": {
+      "difference_percentage_points": 4.3915554670384385,
+      "ci95_percentage_points": [
+        3.7243576976697867,
+        5.088627763393746
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    }
+  },
+  "opt": {
+    "correct": {
+      "difference_percentage_points": 0.9559848635729935,
+      "ci95_percentage_points": [
+        0.44811790479984065,
+        1.473809998008365
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    },
+    "normalized_correct": {
+      "difference_percentage_points": 3.3160724955188208,
+      "ci95_percentage_points": [
+        2.6289583748257317,
+        4.023102967536348
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    }
+  },
+  "gpt-neo": {
+    "correct": {
+      "difference_percentage_points": 1.4837681736705834,
+      "ci95_percentage_points": [
+        0.9759012148974308,
+        1.9916351324437365
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    },
+    "normalized_correct": {
+      "difference_percentage_points": 4.262099183429595,
+      "ci95_percentage_points": [
+        3.574985062736507,
+        4.969129655447122
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42,
+      "interpretation": "Paired question-resampling interval; conditional on this dataset/checkpoint; not training-seed uncertainty. Exploratory, unadjusted multiple comparisons."
+    }
+  }
+}

@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=../schemas/config.schema.json
+## DecoderLab prepare configuration
+## Documentation uses ## blocks. Single-# parameter lines are disabled examples.
+## Required values are examples: set them for your data/run.
+## Optional active values equal loader defaults; remove them to use those defaults.
+## Uncomment a disabled parent section AND its chosen parameter lines together.
+## ONLY WHEN fields must be removed/commented when their controlling value changes.
+## Omitted resume overrides retain saved settings; explicit null is rejected.
+## Paths are relative to the working directory, not this file.
+## Use literal values only. Expressions/interpolation are not supported.
+
+##
+## REQUIRED: command stage; this template is for prepare.
+## Choices: train | resume | tokenizer | prepare
+##
+task: prepare
+
+##
+## Source
+##
+source:
+  ##
+  ## OPTIONAL; default: "fineweb".
+  ## Source type. Local files have one document per nonempty TXT line or JSONL text field.
+  ## Choices: fineweb | local
+  ##
+  type: "fineweb"
+  ##
+  ## OPTIONAL; omitted by default.
+  ## ONLY WHEN type is local; REQUIRED in that case. Existing .txt or .jsonl file.
+  ##
+  # path: "corpus.txt"
+  ##
+  ## OPTIONAL; default: "sample-10BT".
+  ## ONLY WHEN type is fineweb. FineWeb-Edu dataset configuration.
+  ##
+  dataset_config: "sample-10BT"
+  ##
+  ## OPTIONAL; omitted by default.
+  ## ONLY WHEN type is fineweb. Hub commit or revision; omit for the current Hub default.
+  ##
+  # revision: "main"
+  ##
+  ## OPTIONAL; default: "train".
+  ## ONLY WHEN type is fineweb. Source dataset split, not the output validation split.
+  ##
+  split: "train"
+  ##
+  ## OPTIONAL; default: no limit.
+  ## Maximum documents. Choose this or max_tokens, not both; omit for no limit.
+  ## Minimum: 1
+  ##
+  # max_documents: 10000
+  ##
+  ## OPTIONAL; default: no limit.
+  ## Token budget. Choose this or max_documents, not both; omit for no limit. Actual encoded
+  ## tokens across both outputs, including EOS; whole documents only.
+  ## Minimum: 1
+  ##
+  # max_tokens: 1000000
+
+##
+## Data
+##
+data:
+  ##
+  ## REQUIRED; shown value is an example.
+  ## Existing trained fast BPE tokenizer JSON.
+  ##
+  tokenizer_path: "data/tokenizer.json"
+
+##
+## Output
+##
+output:
+  ##
+  ## REQUIRED; shown value is an example.
+  ## New shard directory; must NOT already exist.
+  ##
+  directory: "data/fineweb"
+
+##
+## Preparation
+##
+preparation:
+  ##
+  ## OPTIONAL; default: 100.
+  ## Every Nth document goes to validation; remaining documents go to training. Both splits
+  ## must be nonempty.
+  ## Minimum: 2
+  ##
+  validation_every: 100
+  ##
+  ## OPTIONAL; default: 100000000.
+  ## Shard target; whole documents may exceed it.
+  ## Minimum: 1
+  ##
+  target_tokens_per_shard: 100000000
+  ##
+  ## OPTIONAL; default: "uint16".
+  ## Unsigned binary token format; vocabulary must fit.
+  ## Choices: uint16 | uint32
+  ##
+  dtype: "uint16"
+  ##
+  ## OPTIONAL; default: 256.
+  ## Documents per tokenization batch; independent of training batch size.
+  ## Minimum: 1
+  ##
+  batch_size: 256
+  ##
+  ## OPTIONAL; default: 1000.
+  ## Progress interval in documents.
+  ## Minimum: 1
+  ##
+  log_every: 1000

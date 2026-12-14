@@ -1,0 +1,150 @@
+{
+  "classification": "GPU measured",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "available": true,
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ]
+  },
+  "source_archives": [
+    {
+      "file": "evidence-05.zip",
+      "bytes": 29376634,
+      "sha256": "abe63b6d09509f7aedea2a780de6d298a5ef32d4623cbf56daf185198b6af201"
+    },
+    {
+      "file": "evidence-06.zip",
+      "bytes": 389103,
+      "sha256": "f4eda6f4638a9e0e1657388115f70ce66fd846bac2f7350c88b2aa8f032b9944"
+    }
+  ],
+  "selection": "Original diagnostics and blocks 1\u20134; replacement block 5 in full. Original partial block 5 excluded.",
+  "trials": 5,
+  "initialization_attempts": 10,
+  "warmup_attempts": 50,
+  "measured_attempts": 200,
+  "microbatch": 8,
+  "accumulation_two_gpu": 4,
+  "accumulation_single_strong": 8,
+  "accumulation_single_weak": 4,
+  "context": 1024,
+  "precision": "float16 autocast",
+  "compile_mode": "reduce-overhead",
+  "measured_skips": 0,
+  "comparisons": 35,
+  "completed_benchmarks": 40,
+  "qualifications": [
+    "Exploratory paired blocks; block 5 replaced completely in a second session",
+    "Physical single GPU alternated: 0 in blocks 1/3/5, 1 in blocks 2/4",
+    "Five-block scaling median favors slower baseline card (3 vs 2 observations)",
+    "Startup, compilation, evaluation, checkpointing excluded",
+    "Caches, power, clocks and host contention not fixed"
+  ],
+  "quality": {
+    "hellaswag": {
+      "accuracy": 0.3015335590519817,
+      "accuracy_norm": 0.3466440948018323,
+      "examples": 10042,
+      "normalization": {
+        "metric": "acc_norm",
+        "denominator": "Python len(cleaned ending string); characters, not continuation tokens; excludes likelihood prefix space",
+        "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+        "archived_harness_acc_norm": 0.3466440948018323,
+        "source": "lm_eval/api/task.py ConfigurableTask multiple-choice process_results"
+      }
+    },
+    "cache_prompt_lengths": [
+      8,
+      1023,
+      1027
+    ],
+    "cache_comparisons": 15,
+    "cache_max_absolute_difference": 2.384185791015625e-05,
+    "harness": {
+      "examples": 10042,
+      "choices": 40168,
+      "token_mismatches": 0,
+      "long_choices": 0,
+      "maximum_absolute_difference": 0.00012969970703125,
+      "summary": {
+        "classification": "GPU measured",
+        "harness_commit": "d6de81643928d653435c431bae19945d41d32520",
+        "dataset_sha256": "d5c08c3e5771307e73886dc9d2744df8ca5f372a7857f32fe77df8c58942f950",
+        "checkpoint_sha256": "0bed6f1e4b19a003097b78a40f5cdf6d3cdbd3c0e8fe2b8f8d7dc20c930492da",
+        "tokenizer_sha256": "54ef45f447a7ab9921953387f0fdb2f39533ad7dd81bcd8cc6ebb325abba622f",
+        "short_comparable_choices": 40168,
+        "tolerance_absolute": 0.001,
+        "short_comparable_passed": true,
+        "qualifications": "Native likelihood adapter; not HFLM. Boundary-tokenization and long-context differences are reported, not silently aligned."
+      }
+    }
+  },
+  "source_hashes": {
+    "archived-source/data.py": "dd75fa59c1c0e1a56b4ddbcbd2c00e94f2f1f09c581209b03e03e494a3139190",
+    "archived-source/metrics.py": "a7cfdb7e81b43dd09bf9b173c2e28262afb9d3525e9cc93692d58dd80cc777dd",
+    "archived-source/identity.py": "28382c81302d3be2369417346f4e1e750dd07d673f515ad64d94b0809483db1f",
+    "archived-source/config_schema.py": "475920c5f993a160bbda4350c5183210a66363692c9c2c975fefbfba9a4c53b3",
+    "archived-source/generate.py": "dfbf451da94637a9b2d1bea6b031daf1a91923e62f457e676cd70a7ceb06f25f",
+    "archived-source/__init__.py": "7c16ae6c6db162354b546ad6e18bf845eb701633a332ef17be91be7c4f731c4c",
+    "archived-source/config.py": "8bed1c75ac1cbaf9af4eec5db82b4475d4e37e76113b4653a53a438f031f9ccf",
+    "archived-source/sampling.py": "d5a2b5c5c6f3891ee6060bae077d6cdd684064bfd077b5903f0fcca0a9ccdad5",
+    "archived-source/utils.py": "630190210c3b2bf0837a1499df24518ff553dec29ff6ce74dfab7b73939e320f",
+    "archived-source/prefetch.py": "254f50ccaf248b276e5a5553f20f6c1f303c0365d4d3d5dd649cd51aac1ef2cd",
+    "archived-source/api.py": "79cd042f88f9e93faf2392e51cbcc31f979fdd2457a304e9b565d727622322b8",
+    "archived-source/checkpoint_io.py": "fe6014e32dfc87affa174179614a254758aae41391e60b3a9d13ba4b0ae66bd7",
+    "archived-source/hellaswag.py": "2ee05b811d85654fa6a64de3a5b87f91711a03b308ad93b0d1ec4ba8c8521813",
+    "archived-source/model.py": "ac153d50949e2f27edd7ca93dfdb1d3faa899b737154fd0c4edf93d1f612ba0d",
+    "archived-source/evaluate.py": "3390ec79686749b5711efa7aba043b7e60715b6f4ef9a7f71a148a1f2f971e64",
+    "archived-source/generation/processors.py": "014046074ec3153667bd83b8c174530bba5ce84e33ab1c1c7106cda394534c18",
+    "archived-source/generation/warpers.py": "2070cd4acf729d6b817be1a2cfdfa30509f2b8d086547e9b861f6382cce9be3c",
+    "archived-source/generation/__init__.py": "124ebaf094bfa1cc39285495ff058ce830497d48b0fe69eac5cd503ec813a977",
+    "archived-source/generation/config.py": "3f1d27279464d859cee0340eff5aec836cc84d16601020f83a5c3e3d9546fee2",
+    "archived-source/generation/sampling.py": "b547139216bccce5e4a79e70c0eeb1b29c04607e0f4a907636aeba4b5091c87d",
+    "archived-source/training/ddp.py": "125e1ee6af9ee0a268d8b4d61da0e760d3c67f4eb21c2497769fccfcaeaa2e4c",
+    "archived-source/training/lr_scheduler.py": "07f64aa4358efadc2afae34f59bfe716dc07a8b5b5766c43f98ab443af8973a9",
+    "archived-source/training/rng.py": "e5bd502f804903a1aa6849706b541e62c70163ecfa3b96456cc28ecf5419e39b",
+    "archived-source/training/scheduling.py": "60e958652d6a0181fdc2e78ba699dee5f54b1eb7693263817b78b1d097d6b3f0",
+    "archived-source/training/__init__.py": "00b4472e747c7832e2d78b6f0ce4279d1e241c9c936589999a84e28719e9cc0f",
+    "archived-source/training/evaluation.py": "e95ff2abea17816363bcdb7fe43b39fdf990f46a619c833be1aed0853b3751a9",
+    "archived-source/training/performance.py": "5a95d388881500aa7a7443762e7d78204c8e3af388194273a0c041d995433148",
+    "archived-source/training/checkpoint.py": "2192f652d4de1b88050b8799c14499ccde312333009d9318c9843ee090f5e8ec",
+    "archived-source/training/loop.py": "f86b952258d5e41b5e346ba98d56deb324d43fca19c1b6afd49b4510ebaa8266",
+    "archived-source/training/logger.py": "9eeea7283580e45c12ec97a3af533227b04420358af160d54d8d4bf72e7f101f",
+    "archived-source/training/factory.py": "ef7ccceec225a985290be416961ad2045b51860c24feea4d3b7292396d5e58ad",
+    "archived-source/training/train.py": "a2ed62bf8c7ef7cfc3e9367327bef4eca561b83278e77edb480b744c389e5b74",
+    "archived-source/training/step.py": "38494d0d70f8b797f9b56b7d19f171ec8e83ae9582c4dbde4d7dd2ae613bb064",
+    "archived-source/training/context.py": "fce614c109491ab023ebb3dd453cb0a505e6714798ea042c9724beceb2a49155",
+    "archived-source/cli/__init__.py": "d0dcf0b526b89d0755bfdd08ccd487523d6efa2a2f0789c420370615b3d89f3d",
+    "archived-source/cli/resume.py": "5076f21c200338d0da88a22d3fd72256bc7bcb3670a3136d81dee87341154713",
+    "archived-source/cli/demo.py": "d16ada110e02cf4340a211f34b2e1d3eb96a11ce239cb615d3b6113da325fd64",
+    "archived-source/cli/train.py": "faaa5c3b785a2983b1ab43f84d96a86165ab7aebfd4aae58188e8430cda4eafa",
+    "archived-source/data_prep/fineweb.py": "eb1036574df0718ae216b44e6a8e749ebed2946949ada09562c745b349ad4c4d",
+    "archived-source/data_prep/local.py": "4474348fa0fced05242021fb239d18198654d6d1598516c7c797b77049fec14a",
+    "archived-source/data_prep/prepare_hellaswag.py": "2923b8bf073f8c8053c4c85fac8cd00624b8f0d687b3a5a315d8bbded84fa8bf",
+    "archived-source/data_prep/prepare_fineweb.py": "90bbad15a2675ae93b0ae68809513314c33cea9dd4560fc9e0d894430fb60555",
+    "archived-source/data_prep/__init__.py": "4a09c6faad5f536a719e5a37a65eca3188b01f0fcfecce2b7ccc1bcce34c167f",
+    "archived-source/data_prep/shards.py": "37a2c171511de110e5c7f0113c25de102f03ab2f5c1a33fb996a6ecbcd8c3517",
+    "archived-source/data_prep/train_tokenizer.py": "940a84289d272fec7514ef4e91b8250afbc185d393fe1dbf597dbb6bbfc41c7c",
+    "archived-source/tokenizer/base.py": "e630d1ec7c6d62d8f072bec9c6506766f8af685eb98aab0a558ab1e0783daee6",
+    "archived-source/tokenizer/__init__.py": "9752626e1972dae0809bea9d520df594f5215f7ddb3f634f11f3c40943c75100",
+    "archived-source/tokenizer/char.py": "d389326da70aa9b3c8c242c1f268f75646841d2ad9c1d4af6d9fc3bc60533612",
+    "archived-source/tokenizer/fast_bpe.py": "970759fc96a1e08caa18b0167fa25116f4b38d8095a095dfea54013c904347c6",
+    "scripts/run_cpu_regression.py": "2af273372846415bf9ba3b7d40d778dfb43aab8151ccbeb2458348ec5746bdb7",
+    "scripts/plot_final_run.py": "b8050a12e933cc5d0de925ba5711b3daf14473b718ea5a6138e7ac944498d25f",
+    "scripts/compare_tokenizers.py": "3e39e5244c0e3761650a0ba5c71d98637607008cad0609610595516ddf1fc8da",
+    "scripts/hellaswag_reference_policy.py": "a67000cce577daae5dcee37b7923d672bc1be3f88ac32e79ee5cb2c8e478a4bd",
+    "scripts/kaggle_experiments.py": "6376c45cfda1f2e7398ac4ee35ca8cfe150f6577aa38bcee3e8f07a219aa30ed",
+    "scripts/performance_study.py": "44d8ba2002a2616cfa172ffe97fc8347760bd0860c1a1d4266c226df35ff2818",
+    "scripts/verify_final_run.py": "d16295ad92cf5bcf0b322b47ad41b7e7f5d02a7c5924328d87661a22a7d19a89",
+    "scripts/plot_release_figures.py": "215ba54d863aee5447a697b1ff9f2d590564e477bf52202cedacf31dacaa19bf",
+    "scripts/gpu_rng_resume.py": "4fc209c1b16951816f1d35ad2a4e84ba2a6f6e8364cb4390f6fff0c737978cc7",
+    "scripts/harness_parity.py": "c0056eeab5c08dfcb95b6be41a647799fa95d61edccca17752e99600e1eeff4c",
+    "scripts/gpu_checks.py": "500c80fea5ee991cc9fe584a2873f11ee9d1ad8ebb17377f91518785cdcb94c6",
+    "scripts/performance_probe.py": "92fe03e563c0cff59f0b6d8ad4ef6a16fdf631222e9caabff9a5dc6321799ee6"
+  },
+  "public_export_note": "Calendar timestamps omitted and report/source identifiers normalized for publication; values and artifact digests unchanged. Original records retained privately. Helper identifiers use current public names; source hashes identify the measured revision, not current helper contents."
+}

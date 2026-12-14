@@ -1,0 +1,59 @@
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+/data/
+/runs/
+# Share YAML completion and extension recommendations; keep local state private.
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/extensions.json
+.test-tmp*/
+
+.test-sampling-*/
+
+.test-config*/
+
+.test-hellaswag*/
+
+.test-output-*/
+
+# Local credentials and large artifacts are distributed separately.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.zip
+*.tar
+*.tar.gz
+
+# Local quality-check outputs.
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+htmlcov-runtime/
+coverage.xml
+coverage.json
+
+# Explicitly retrieved external experiment source, not project-owned code.
+reproduction/native_architecture/external_model.py
+reproduction/positive_combination/external_model.py
+
+# Per-tier CPU verification evidence.
+test-results/
+
+# Frozen developer mutation workspaces and native caches.
+.mutation*/
+mutants/
+

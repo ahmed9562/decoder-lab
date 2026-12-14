@@ -1,0 +1,343 @@
+# yaml-language-server: $schema=../schemas/config.schema.json
+## DecoderLab train configuration
+## Documentation uses ## blocks. Single-# parameter lines are disabled examples.
+## Required values are examples: set them for your data/run.
+## Optional active values equal loader defaults; remove them to use those defaults.
+## Uncomment a disabled parent section AND its chosen parameter lines together.
+## ONLY WHEN fields must be removed/commented when their controlling value changes.
+## Omitted resume overrides retain saved settings; explicit null is rejected.
+## Paths are relative to the working directory, not this file.
+## Use literal values only. Expressions/interpolation are not supported.
+
+##
+## REQUIRED: command stage; this template is for train.
+## Choices: train | resume | tokenizer | prepare
+##
+task: train
+
+##
+## Data
+##
+data:
+  ##
+  ## REQUIRED; shown value is an example.
+  ## Existing tokenizer JSON matching the prepared shards.
+  ##
+  tokenizer_path: "data/tokenizer.json"
+  ##
+  ## REQUIRED; shown value is an example.
+  ## Existing prepared directory containing train/ and validation/; no preprocessing occurs
+  ## during training.
+  ##
+  shards_dir: "data/fineweb"
+  ##
+  ## OPTIONAL; default: 0.
+  ## Background CPU queue capacity in microbatches per process. 0 disables; try 8 with
+  ## preload false to bound RAM. Data prep timing measures consumer wait with this enabled.
+  ## Minimum: 0
+  ##
+  prefetch_batches: 0
+  ##
+  ## OPTIONAL; default: false.
+  ## Load both train and validation token shards fully into RAM at startup. False uses memory
+  ## mapping and OS caching. Each distributed process loads its own copy; allow RAM for
+  ## training and the OS too.
+  ##
+  preload: false
+  ##
+  ## OPTIONAL; default: 4.
+  ## Concurrent shard reads when preload is true; capped at shard count. 1 reads serially
+  ## (may suit HDDs); 4 can help SSDs. No effect with memory mapping.
+  ## Minimum: 1
+  ##
+  preload_workers: 4
+
+  ##
+  ## Sampling
+  ##
+  sampling:
+    ##
+    ## OPTIONAL; default: "epoch".
+    ## epoch visits every sequence before repeating; random samples windows with replacement.
+    ## Both use training.seed.
+    ## Choices: epoch | random
+    ##
+    strategy: "epoch"
+    ##
+    ## OPTIONAL; default: true.
+    ## ONLY WHEN strategy is epoch. Shuffle the sequence order each epoch.
+    ##
+    shuffle: true
+
+##
+## Model
+##
+model:
+  ##
+  ## OPTIONAL; default: 256.
+  ## Context length in tokens. Prepared split must be longer than this.
+  ## Minimum: 1
+  ##
+  block_size: 256
+  ##
+  ## OPTIONAL; default: 192.
+  ## Embedding width; must be divisible by heads.
+  ## Minimum: 1
+  ##
+  embedding_dim: 192
+  ##
+  ## OPTIONAL; default: 6.
+  ## Attention heads per layer.
+  ## Minimum: 1
+  ##
+  heads: 6
+  ##
+  ## OPTIONAL; default: 6.
+  ## Transformer block count.
+  ## Minimum: 1
+  ##
+  layers: 6
+  ##
+  ## OPTIONAL; default: 0.0.
+  ## Dropout probability in [0, 1).
+  ## Minimum: 0
+  ##
+  dropout: 0.0
+
+##
+## Training
+##
+training:
+  ##
+  ## REQUIRED; shown value is an example.
+  ## Total token target; whole optimizer steps can round this upward. Literal integer, no
+  ## expressions.
+  ## Minimum: 1
+  ##
+  total_tokens: 1638400
+  ##
+  ## OPTIONAL; default: 64.
+  ## Sequences per microbatch per process.
+  ## Minimum: 1
+  ##
+  batch_size: 64
+  ##
+  ## OPTIONAL; default: 1.
+  ## Microbatches per optimizer update.
+  ## Minimum: 1
+  ##
+  gradient_accumulation_steps: 1
+  ##
+  ## OPTIONAL; default: 1337.
+  ## Shared seed for model initialization, dropout and both sampling strategies; ranks use
+  ## deterministic offsets for model RNG.
+  ## Minimum: 0
+  ##
+  seed: 1337
+
+##
+## Optimizer
+##
+optimizer:
+  ##
+  ## OPTIONAL; default: 1.0.
+  ## Global gradient norm limit; 0 disables clipping.
+  ## Minimum: 0
+  ##
+  gradient_clip_norm: 1.0
+  ##
+  ## OPTIONAL; default: 0.0003.
+  ## AdamW base learning rate; positive.
+  ## Minimum: 1e-30
+  ##
+  learning_rate: 0.0003
+  ##
+  ## OPTIONAL; default: 0.1.
+  ## AdamW weight decay.
+  ## Minimum: 0
+  ##
+  weight_decay: 0.1
+  ##
+  ## OPTIONAL; default: [0.9, 0.95].
+  ## Two AdamW decay coefficients, each in [0, 1).
+  ##
+  betas: [0.9, 0.95]
+
+##
+## Scheduler
+##
+scheduler:
+  ##
+  ## OPTIONAL; default: "cosine".
+  ## Learning-rate schedule.
+  ## Choices: cosine
+  ##
+  type: "cosine"
+  ##
+  ## OPTIONAL; default: 200000000.
+  ## Warmup budget in tokens; 0 disables warmup.
+  ## Minimum: 0
+  ##
+  warmup_tokens: 200000000
+  ##
+  ## OPTIONAL; default: 3e-05.
+  ## Minimum learning rate; cannot exceed the base rate.
+  ## Minimum: 0
+  ##
+  min_learning_rate: 3.0e-05
+
+##
+## Evaluation
+##
+evaluation:
+  ##
+  ## OPTIONAL; default: "fp32".
+  ## Loss and HellaSwag evaluation precision; independent of training precision.
+  ## Choices: auto | fp32 | fp16 | bf16
+  ##
+  precision: "fp32"
+  ##
+  ## OPTIONAL; default: 500.
+  ## Evaluate at this token interval and at completion.
+  ## Minimum: 1
+  ##
+  interval_tokens: 500
+  ##
+  ## OPTIONAL; default: 100.
+  ## Evaluation iterations per split per process; each processes one batch. Not necessarily a
+  ## full dataset pass.
+  ## Minimum: 1
+  ##
+  iterations: 100
+  ##
+  ## OPTIONAL; omitted by default.
+  ## Sequences per evaluation batch per process. Omit to use training.batch_size. Evaluated
+  ## sequence slots per split equal batch_size times iterations.
+  ## Minimum: 1
+  ##
+  # batch_size: 4
+
+  ##
+  ## Hellaswag
+  ##
+  hellaswag:
+    ##
+    ## OPTIONAL; default: false.
+    ## Enable separate zero-shot HellaSwag evaluation; best checkpoint still uses validation
+    ## loss.
+    ##
+    enabled: false
+    ##
+    ## OPTIONAL; omitted by default.
+    ## ONLY WHEN enabled; REQUIRED in that case. Local labeled validation JSONL; download
+    ## separately, see docs/GUIDE.md.
+    ##
+    # path: "data/hellaswag/hellaswag_val.jsonl"
+    ##
+    ## OPTIONAL; default: 65536.
+    ## ONLY WHEN enabled. Independent benchmark interval in training tokens; also runs at
+    ## completion.
+    ## Minimum: 1
+    ##
+    # interval_tokens: 65536
+    ##
+    ## OPTIONAL; default: "per_example".
+    ## ONLY WHEN enabled. Candidate grouping; length_bucketed pools and sorts windows per
+    ## rank. Batch size counts windows, not questions.
+    ## Choices: per_example | cross_example | length_bucketed
+    ##
+    # batching: "per_example"
+    ##
+    ## OPTIONAL; default: 256.
+    ## ONLY WHEN enabled. Evaluate the same first N examples each time; 0 means the complete
+    ## file.
+    ## Minimum: 0
+    ##
+    # max_examples: 256
+    ##
+    ## OPTIONAL; default: 4.
+    ## ONLY WHEN enabled. Model scoring windows per forward pass; independent of training
+    ## batch size.
+    ## Minimum: 1
+    ##
+    # batch_size: 4
+
+##
+## Checkpoint
+##
+checkpoint:
+  ##
+  ## REQUIRED; shown value is an example.
+  ## Output directory for latest/best checkpoints, resolved config and logs. Use a new
+  ## directory for a new experiment.
+  ##
+  directory: "runs/pretrain"
+  ##
+  ## OPTIONAL; default: 500.
+  ## Full checkpoint interval in tokens; also saved at completion.
+  ## Minimum: 1
+  ##
+  interval_tokens: 500
+
+##
+## Runtime
+##
+runtime:
+  ##
+  ## OPTIONAL; default: "auto".
+  ## Training precision. auto preserves CUDA fp16 / CPU fp32. Explicit fp16/bf16 require
+  ## CUDA; bf16 also requires hardware support.
+  ## Choices: auto | fp32 | fp16 | bf16
+  ##
+  precision: "auto"
+  ##
+  ## OPTIONAL; default: "auto".
+  ## auto uses CUDA when available, otherwise CPU. Precision is controlled separately by
+  ## runtime.precision.
+  ## Choices: auto | cpu | cuda
+  ##
+  device: "auto"
+
+  ##
+  ## Compile
+  ##
+  compile:
+    ##
+    ## OPTIONAL; default: false.
+    ## Enable optional PyTorch compilation.
+    ##
+    enabled: false
+    ##
+    ## OPTIONAL; default: "default".
+    ## ONLY WHEN enabled is true. PyTorch compilation mode.
+    ## Choices: default | reduce-overhead | max-autotune | max-autotune-no-cudagraphs
+    ##
+    # mode: "default"
+
+##
+## Monitoring
+##
+monitoring:
+  ##
+  ## OPTIONAL; default: 5.0.
+  ## Dashboard refresh interval in seconds; 0 refreshes every step.
+  ## Minimum: 0
+  ##
+  status_interval_seconds: 5.0
+  ##
+  ## OPTIONAL; default: false.
+  ## Enable detailed timing instrumentation; adds measurement overhead.
+  ##
+  profiling: false
+  ##
+  ## OPTIONAL; default: 50.
+  ## Performance measurement warmup in tokens.
+  ## Minimum: 0
+  ##
+  warmup_tokens: 50
+  ##
+  ## OPTIONAL; default: 100.
+  ## Performance report interval in tokens.
+  ## Minimum: 1
+  ##
+  interval_tokens: 100

@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../schemas/config.schema.json
+## DecoderLab tokenizer configuration
+## Documentation uses ## blocks. Single-# parameter lines are disabled examples.
+## Required values are examples: set them for your data/run.
+## Optional active values equal loader defaults; remove them to use those defaults.
+## Uncomment a disabled parent section AND its chosen parameter lines together.
+## ONLY WHEN fields must be removed/commented when their controlling value changes.
+## Omitted resume overrides retain saved settings; explicit null is rejected.
+## Paths are relative to the working directory, not this file.
+## Use literal values only. Expressions/interpolation are not supported.
+
+##
+## REQUIRED: command stage; this template is for tokenizer.
+## Choices: train | resume | tokenizer | prepare
+##
+task: tokenizer
+
+##
+## Source
+##
+source:
+  ##
+  ## OPTIONAL; default: "fineweb".
+  ## Source type. Local files have one document per nonempty TXT line or JSONL text field.
+  ## Choices: fineweb | local
+  ##
+  type: "fineweb"
+  ##
+  ## OPTIONAL; omitted by default.
+  ## ONLY WHEN type is local; REQUIRED in that case. Existing .txt or .jsonl file.
+  ##
+  # path: "corpus.txt"
+  ##
+  ## OPTIONAL; default: "sample-10BT".
+  ## ONLY WHEN type is fineweb. FineWeb-Edu dataset configuration.
+  ##
+  dataset_config: "sample-10BT"
+  ##
+  ## OPTIONAL; omitted by default.
+  ## ONLY WHEN type is fineweb. Hub commit or revision; omit for the current Hub default.
+  ##
+  # revision: "main"
+  ##
+  ## OPTIONAL; default: no limit.
+  ## Maximum documents. Choose this or max_tokens, not both; omit for no limit.
+  ## Minimum: 1
+  ##
+  # max_documents: 10000
+  ##
+  ## OPTIONAL; default: no limit.
+  ## Token budget. Choose this or max_documents, not both; omit for no limit. FineWeb source
+  ## token_count budget, not learned BPE tokens.
+  ## Minimum: 1
+  ##
+  # max_tokens: 1000000
+
+##
+## Tokenizer
+##
+tokenizer:
+  ##
+  ## OPTIONAL; default: 1.
+  ## Minimum BPE pair frequency for a merge.
+  ## Minimum: 1
+  ##
+  min_frequency: 1
+  ##
+  ## REQUIRED; shown value is an example.
+  ## Target fast BPE vocabulary including 7 reserved tokens; learned vocabulary may be
+  ## smaller.
+  ## Minimum: 7
+  ##
+  vocab_size: 8192
+
+##
+## Output
+##
+output:
+  ##
+  ## REQUIRED; shown value is an example.
+  ## Output tokenizer JSON. Parent folders are created; existing file can be overwritten.
+  ##
+  tokenizer_path: "data/tokenizer.json"

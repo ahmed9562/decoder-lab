@@ -1,0 +1,369 @@
+{
+  "classification": "GPU measured",
+  "pairs": [
+    {
+      "block": 1,
+      "comparison": "eager",
+      "comparable": true,
+      "mismatches": [],
+      "compiled_speedup": 1.396030196401517
+    },
+    {
+      "block": 1,
+      "comparison": "phase-profiler",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.0012202322885306
+    },
+    {
+      "block": 1,
+      "comparison": "monitoring",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.0020004580629613
+    },
+    {
+      "block": 1,
+      "comparison": "prefetch8",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.0004692605888998
+    },
+    {
+      "block": 1,
+      "comparison": "observer-control",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 0.99857938973462
+    },
+    {
+      "block": 1,
+      "comparison": "single-strong",
+      "comparable": true,
+      "mismatches": [],
+      "speedup": 1.9282299734877537,
+      "efficiency": 0.9641149867438769,
+      "definition": "Fixed global batch/work: T1/T2; efficiency=speedup/2"
+    },
+    {
+      "block": 1,
+      "comparison": "single-weak",
+      "comparable": true,
+      "mismatches": [],
+      "throughput_speedup": 1.9420760624414415,
+      "efficiency": 0.9710380312207207,
+      "definition": "Fixed per-GPU work: efficiency=T1/T2"
+    },
+    {
+      "block": 2,
+      "comparison": "eager",
+      "comparable": true,
+      "mismatches": [],
+      "compiled_speedup": 1.3780880776716324
+    },
+    {
+      "block": 2,
+      "comparison": "phase-profiler",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.0025134591045628
+    },
+    {
+      "block": 2,
+      "comparison": "monitoring",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 0.9680427721196337
+    },
+    {
+      "block": 2,
+      "comparison": "prefetch8",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 0.9689399997424567
+    },
+    {
+      "block": 2,
+      "comparison": "observer-control",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 0.996553499286772
+    },
+    {
+      "block": 2,
+      "comparison": "single-strong",
+      "comparable": true,
+      "mismatches": [],
+      "speedup": 1.630256586661801,
+      "efficiency": 0.8151282933309005,
+      "definition": "Fixed global batch/work: T1/T2; efficiency=speedup/2"
+    },
+    {
+      "block": 2,
+      "comparison": "single-weak",
+      "comparable": true,
+      "mismatches": [],
+      "throughput_speedup": 1.6427247992612897,
+      "efficiency": 0.8213623996306448,
+      "definition": "Fixed per-GPU work: efficiency=T1/T2"
+    },
+    {
+      "block": 3,
+      "comparison": "eager",
+      "comparable": true,
+      "mismatches": [],
+      "compiled_speedup": 1.3919168933583208
+    },
+    {
+      "block": 3,
+      "comparison": "phase-profiler",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.0024884897589952
+    },
+    {
+      "block": 3,
+      "comparison": "monitoring",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.0038699445968224
+    },
+    {
+      "block": 3,
+      "comparison": "prefetch8",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.0018027541017007
+    },
+    {
+      "block": 3,
+      "comparison": "observer-control",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.0368597486616984
+    },
+    {
+      "block": 3,
+      "comparison": "single-strong",
+      "comparable": true,
+      "mismatches": [],
+      "speedup": 1.937103454314913,
+      "efficiency": 0.9685517271574565,
+      "definition": "Fixed global batch/work: T1/T2; efficiency=speedup/2"
+    },
+    {
+      "block": 3,
+      "comparison": "single-weak",
+      "comparable": true,
+      "mismatches": [],
+      "throughput_speedup": 1.9501942057593697,
+      "efficiency": 0.9750971028796849,
+      "definition": "Fixed per-GPU work: efficiency=T1/T2"
+    },
+    {
+      "block": 4,
+      "comparison": "eager",
+      "comparable": true,
+      "mismatches": [],
+      "compiled_speedup": 1.3950900522572531
+    },
+    {
+      "block": 4,
+      "comparison": "phase-profiler",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.003375324265409
+    },
+    {
+      "block": 4,
+      "comparison": "monitoring",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.0090098921492918
+    },
+    {
+      "block": 4,
+      "comparison": "prefetch8",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 0.9649926134142873
+    },
+    {
+      "block": 4,
+      "comparison": "observer-control",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.003638752533801
+    },
+    {
+      "block": 4,
+      "comparison": "single-strong",
+      "comparable": true,
+      "mismatches": [],
+      "speedup": 1.647171962893741,
+      "efficiency": 0.8235859814468705,
+      "definition": "Fixed global batch/work: T1/T2; efficiency=speedup/2"
+    },
+    {
+      "block": 4,
+      "comparison": "single-weak",
+      "comparable": true,
+      "mismatches": [],
+      "throughput_speedup": 1.6622838485715914,
+      "efficiency": 0.8311419242857958,
+      "definition": "Fixed per-GPU work: efficiency=T1/T2"
+    },
+    {
+      "block": 5,
+      "comparison": "eager",
+      "comparable": true,
+      "mismatches": [],
+      "compiled_speedup": 1.371984947438312
+    },
+    {
+      "block": 5,
+      "comparison": "phase-profiler",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 0.9958171533096334
+    },
+    {
+      "block": 5,
+      "comparison": "monitoring",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 0.9974587445655698
+    },
+    {
+      "block": 5,
+      "comparison": "prefetch8",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 1.0334358757311395
+    },
+    {
+      "block": 5,
+      "comparison": "observer-control",
+      "comparable": true,
+      "mismatches": [],
+      "condition_over_baseline_duration": 0.9920108397703479
+    },
+    {
+      "block": 5,
+      "comparison": "single-strong",
+      "comparable": true,
+      "mismatches": [],
+      "speedup": 1.9161031810731466,
+      "efficiency": 0.9580515905365733,
+      "definition": "Fixed global batch/work: T1/T2; efficiency=speedup/2"
+    },
+    {
+      "block": 5,
+      "comparison": "single-weak",
+      "comparable": true,
+      "mismatches": [],
+      "throughput_speedup": 1.9229475711075295,
+      "efficiency": 0.9614737855537648,
+      "definition": "Fixed per-GPU work: efficiency=T1/T2"
+    }
+  ],
+  "summaries": [
+    {
+      "comparison": "eager",
+      "valid_pairs": 5,
+      "statistics": {
+        "compiled_speedup": {
+          "n": 5,
+          "median": 1.3919168933583208,
+          "minimum": 1.371984947438312,
+          "maximum": 1.396030196401517
+        }
+      }
+    },
+    {
+      "comparison": "monitoring",
+      "valid_pairs": 5,
+      "statistics": {
+        "condition_over_baseline_duration": {
+          "n": 5,
+          "median": 1.0020004580629613,
+          "minimum": 0.9680427721196337,
+          "maximum": 1.0090098921492918
+        }
+      }
+    },
+    {
+      "comparison": "observer-control",
+      "valid_pairs": 5,
+      "statistics": {
+        "condition_over_baseline_duration": {
+          "n": 5,
+          "median": 0.99857938973462,
+          "minimum": 0.9920108397703479,
+          "maximum": 1.0368597486616984
+        }
+      }
+    },
+    {
+      "comparison": "phase-profiler",
+      "valid_pairs": 5,
+      "statistics": {
+        "condition_over_baseline_duration": {
+          "n": 5,
+          "median": 1.0024884897589952,
+          "minimum": 0.9958171533096334,
+          "maximum": 1.003375324265409
+        }
+      }
+    },
+    {
+      "comparison": "prefetch8",
+      "valid_pairs": 5,
+      "statistics": {
+        "condition_over_baseline_duration": {
+          "n": 5,
+          "median": 1.0004692605888998,
+          "minimum": 0.9649926134142873,
+          "maximum": 1.0334358757311395
+        }
+      }
+    },
+    {
+      "comparison": "single-strong",
+      "valid_pairs": 5,
+      "statistics": {
+        "speedup": {
+          "n": 5,
+          "median": 1.9161031810731466,
+          "minimum": 1.630256586661801,
+          "maximum": 1.937103454314913
+        },
+        "efficiency": {
+          "n": 5,
+          "median": 0.9580515905365733,
+          "minimum": 0.8151282933309005,
+          "maximum": 0.9685517271574565
+        }
+      }
+    },
+    {
+      "comparison": "single-weak",
+      "valid_pairs": 5,
+      "statistics": {
+        "efficiency": {
+          "n": 5,
+          "median": 0.9614737855537648,
+          "minimum": 0.8213623996306448,
+          "maximum": 0.9750971028796849
+        },
+        "throughput_speedup": {
+          "n": 5,
+          "median": 1.9229475711075295,
+          "minimum": 1.6427247992612897,
+          "maximum": 1.9501942057593697
+        }
+      }
+    }
+  ],
+  "qualification": "Paired exploratory results; no independent-step confidence intervals or universal efficiency claim"
+}

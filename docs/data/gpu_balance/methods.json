@@ -1,0 +1,96 @@
+{
+  "classification": "GPU measured; CPU tested review",
+  "source_archive": {
+    "file": "evidence-04.zip",
+    "bytes": 4296922,
+    "sha256": "8b5075dfc31eff04b47b84e948ae536277dc2fcf1b45a42fd2a1329ee6131e8f"
+  },
+  "summary": {
+    "classification": "GPU measured",
+    "throughput": [
+      {
+        "condition": "gpu0",
+        "n": 3,
+        "median_tokens_per_second": 19263.524824321878,
+        "range": [
+          19237.07460879396,
+          19273.411902429845
+        ]
+      },
+      {
+        "condition": "gpu1",
+        "n": 3,
+        "median_tokens_per_second": 17822.76447809241,
+        "range": [
+          17809.9787366656,
+          17853.627122693302
+        ]
+      },
+      {
+        "condition": "ddp",
+        "n": 3,
+        "median_tokens_per_second": 35400.39486526603,
+        "range": [
+          34557.43220130022,
+          35876.44782681373
+        ]
+      },
+      {
+        "condition": "resident0",
+        "n": 3,
+        "median_tokens_per_second": 19265.325860106594,
+        "range": [
+          19243.961277957515,
+          19302.51120118187
+        ]
+      },
+      {
+        "condition": "resident1",
+        "n": 3,
+        "median_tokens_per_second": 17852.592682194438,
+        "range": [
+          17818.290200466978,
+          17862.796941077686
+        ]
+      },
+      {
+        "condition": "ddp-swapped",
+        "n": 3,
+        "median_tokens_per_second": 35816.08776616299,
+        "range": [
+          34564.460526301504,
+          35942.71216057044
+        ]
+      }
+    ],
+    "gate": {
+      "trigger": true,
+      "inconclusive": false,
+      "median_gpu1_over_gpu0": 0.9263345386419336,
+      "median_gap": 0.07952360436226935,
+      "consistent_blocks": 3,
+      "threshold": 0.05,
+      "ratios": [
+        0.9263345386419336,
+        0.9245441267414856,
+        0.9264799789228338
+      ],
+      "qualification": "Predeclared exploratory gate, not a significance test or causal diagnosis"
+    },
+    "resident_batches_match": true,
+    "note": "DDP has twice the global tokens per attempt; compare throughput, not raw attempt duration. Resident replay is diagnostic only. Rank swap changes process/device mapping; it does not isolate every rank-dependent path."
+  },
+  "inventory": "0, GPU-365aba19-c305-7d88-e91f-8ca44be64f8a, Tesla T4, 580.178.04, 15360, 70.00\n1, GPU-0b40b2a0-c1bc-a6d0-1396-2e16a381fe1b, Tesla T4, 580.178.04, 15360, 70.00\n",
+  "resident_token_sha256": "e8a37e224ef2a561d24a8e4fe5bb500ae8bb5f1639d21dee7d0aae6e77518cdb",
+  "telemetry_selection": "Whole-job samples with utilization >=90% and allocated memory >1000 MiB, by physical index. Includes warmup; not an exact measured-window average. Threshold is a descriptive selection, not a causal test.",
+  "trace_qualification": "One five-attempt capture per mapping. Summed kernel durations may overlap across streams; not wall-time fractions. Traces are excluded from throughput statistics.",
+  "verified_jobs": 20,
+  "verified_unprofiled_jobs": 18,
+  "qualifications": [
+    "New allocation; do not pool with primary study",
+    "Observed clocks correlate with gap; no specific throttling cause established",
+    "Normal and reversed rank assignment throughput ranges overlap",
+    "Resident replay changes batch/pointer reuse as well as excluding input transfers"
+  ],
+  "public_export_note": "Calendar timestamps omitted and report/source identifiers normalized for publication; values and artifact digests unchanged. Original records retained privately."
+}

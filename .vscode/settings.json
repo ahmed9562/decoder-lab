@@ -1,0 +1,12 @@
+{
+    "yaml.schemas": {
+        "./schemas/config.schema.json": "configs/*.yaml"
+    },
+    "python-envs.pythonProjects": [
+        {
+            "path": ".",
+            "envManager": "ms-python.python:system",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
+}

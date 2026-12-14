@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/Hrishikesh19032004/GPT2_124M_Model",
+  "revision": "f8cb8c585e2f22930d8fd3916d257a92bf67692b",
+  "source_file": "gpt124_speedup.py",
+  "source_sha256": "461d3aa1b21e6701e095a5da5de93b153b128f8986476bee47662c4ea1af6045",
+  "generated_sha256": "3f9bbab292fa36fc842956b8c72e8a77298c3ff3bd0412587b2d158865a155fe",
+  "classes": [
+    "Block",
+    "CausalSelfAttention",
+    "GPT",
+    "GPTConfig",
+    "MLP"
+  ],
+  "removed": "top-level training/data/import side effects, pretrained downloader and optimizer helper"
+}

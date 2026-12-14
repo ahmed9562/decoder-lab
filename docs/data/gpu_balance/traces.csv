@@ -1,0 +1,5 @@
+name,rank,physical_index,uuid,kernel_events,compute_summed_seconds,nccl_summed_seconds
+trace-normal,0,0,GPU-365aba19-c305-7d88-e91f-8ca44be64f8a,11675,8.610784209,0.9590667709999999
+trace-normal,1,1,GPU-0b40b2a0-c1bc-a6d0-1396-2e16a381fe1b,11675,8.637410776000001,0.700487726
+trace-swapped,0,1,GPU-0b40b2a0-c1bc-a6d0-1396-2e16a381fe1b,11675,9.241633534,0.602431672
+trace-swapped,1,0,GPU-365aba19-c305-7d88-e91f-8ca44be64f8a,11675,8.662855396,1.881158165

@@ -1,0 +1,95 @@
+[project]
+name = "decoder-lab"
+version = "0.1.0"
+description = "An educational decoder-only language model with an end-to-end PyTorch training pipeline."
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "pyyaml>=6.0",
+    "pydantic>=2.7,<3",
+    "numpy>=1.26",
+    "tokenizers"
+]
+
+[project.urls]
+Repository = "https://github.com/ahmed9562/decoder-lab"
+Issues = "https://github.com/ahmed9562/decoder-lab/issues"
+Documentation = "https://github.com/ahmed9562/decoder-lab/blob/main/docs/GUIDE.md"
+Model = "https://huggingface.co/ahmed9562/decoder-lab123.6M"
+
+[project.optional-dependencies]
+ui = ["InquirerPy>=0.3.4,<0.4", "rich>=13.9"]
+dev = ["pytest>=7.0", "pytest-cov>=7.0", "ruff>=0.17.4", "pyright>=1.1.414", "build>=1.2", "rich>=13.9"]
+data-prep = ["datasets>=5.0", "pyarrow>=21,<=24.0.0"]
+plots = ["matplotlib>=3.8"]
+mutation = ["mutmut==3.10.0", "pytest>=7.0"]
+
+[project.scripts]
+decoderlab-train = "decoderlab.cli.train:main"
+decoderlab-generate = "decoderlab.cli.generate:main"
+
+decoderlab-train-tokenizer = "decoderlab.cli.train_tokenizer:main"
+decoderlab-prepare = "decoderlab.cli.prepare:main"
+decoderlab-evaluate = "decoderlab.cli.evaluate:main"
+decoderlab-resume = "decoderlab.cli.resume:main"
+decoderlab-demo = "decoderlab.cli.demo:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["decoderlab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "gpu: opt-in real CUDA verification",
+    "config_cli: configuration, CLI contracts and option precedence",
+    "data_tokenizer: tokenization, data integrity, sampling and loading",
+    "model_generation: model numerics and generation behavior",
+    "training_checkpoint: training state, precision, scheduling and checkpoint safety",
+    "evaluation: HellaSwag scoring and optimized evaluator equivalence",
+    "integration: pipeline and training output integration",
+    "reproduction: experiment tooling, notebooks and report analysis",
+    "packaging: source and distribution archive behavior",
+]
+
+[tool.pyright]
+include = ["src", "tests", "scripts", "examples", "reproduction"]
+exclude = ["build", "dist", "**/__pycache__"]
+extraPaths = ["src", "scripts"]
+pythonVersion = "3.10"
+typeCheckingMode = "basic"
+
+[tool.ruff]
+target-version = "py310"
+extend-exclude = ["build", "dist", "test-results", "venv*", "**/runs/**"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["decoderlab"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "C4", "BLE", "PLW1510", "S102", "RET501", "PLR0402", "PLR1711", "PIE810", "RUF059"]
+
+[tool.coverage.run]
+branch = true
+data_file = "test-results/coverage/data/.coverage.all"
+source = ["src/decoderlab"]
+omit = ["tests/*", "*/tests/*", "venv/*", ".venv/*", "build/*", "dist/*"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.coverage.html]
+directory = "test-results/coverage/all"
+
+[tool.coverage.json]
+output = "test-results/coverage/all/coverage.json"
+
+[tool.coverage.xml]
+output = "test-results/coverage/all/coverage.xml"

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../schemas/config.schema.json
+## Recorded final training settings; portable paths substituted.
+## Historical dataset revision/tokenizer training recipe are not recovered.
+task: train
+data:
+  tokenizer_path: data/tokenizer.json
+  shards_dir: data/fineweb10b
+  prefetch_batches: 0
+  preload: false
+  preload_workers: 4
+  sampling:
+    strategy: epoch
+    shuffle: true
+model:
+  block_size: 1024
+  embedding_dim: 768
+  heads: 12
+  layers: 12
+  dropout: 0.0
+training:
+  total_tokens: 10000000000
+  batch_size: 8
+  gradient_accumulation_steps: 4
+  seed: 1337
+optimizer:
+  learning_rate: 0.0006
+  weight_decay: 0.1
+  betas:
+  - 0.9
+  - 0.95
+scheduler:
+  type: cosine
+  warmup_tokens: 1000000000
+  min_learning_rate: 6.0e-05
+evaluation:
+  interval_tokens: 200000000
+  iterations: 20
+  hellaswag:
+    enabled: true
+    path: data/hellaswag_val.jsonl
+    interval_tokens: 200000000
+    max_examples: 0
+    batch_size: 8
+checkpoint:
+  directory: runs/pretrain
+  interval_tokens: 100000000
+runtime:
+  device: cuda
+  compile:
+    enabled: true
+    mode: reduce-overhead
+monitoring:
+  profiling: false
+  warmup_tokens: 50
+  interval_tokens: 100
